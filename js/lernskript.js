@@ -91,19 +91,53 @@ const LS=(function(){
     v.classList.add('ls-reading');
     jset(KL,{d:r.d,c:r.c,i:r.i});
     const n=ch.secs.length, pct=Math.round((r.i+1)/n*100);
-    const prev=r.i>0?[r.c,r.i-1]:(r.c>0?[r.c-1,D[r.c-1].secs.length-1]:null);
-    const next=r.i<n-1?[r.c,r.i+1]:(r.c<D.length-1?[r.c+1,0]:null);
-    const nb=(p,cls,txt)=>p?`<button type="button" class="ls-nb ${cls}" onclick="LS.step(${p[0]},${p[1]},${cls==='nx'?1:0})"><i>${cls==='nx'?'':'‹'}</i><span>${esc(txt)}<b>${esc(D[p[0]].secs[p[1]].t)}</b></span><i>${cls==='nx'?'›':''}</i></button>`:'<span></span>';
-    body.innerHTML=`<div class="ls-rh"><div class="ls-rt"><span class="ls-meta">${esc(chLabel(r.d,r.c))} · Abschnitt ${r.i+1} von ${n}</span><button type="button" class="ls-jump" onclick="LS.sheet()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Springen</button></div><i class="ls-bar"><i style="width:${pct}%"></i></i><h2 class="ls-h">${esc(s.no)} ${esc(s.t)}</h2></div><article class="ls-art">${s.h}</article><i class="ls-end" aria-hidden="true"></i><nav class="ls-nav">${nb(prev,'pv','Zurück')}${nb(next,'nx','Weiter')}</nav>`;
+    const prev=nbr(r,-1), next=nbr(r,1);
+    // gleiche Leiste wie auf den Lernseiten (IBK & Co.): Vorheriges/Nächstes mit Titel, am PC mit Pfeiltasten-Hinweis
+    const nb=(p,fwd)=>{ const t=p?D[p[0]].secs[p[1]].t:'', pre=fwd?'Nächster Abschnitt ›':'‹ Vorheriger Abschnitt';
+      return `<button type="button" class="${fwd?'lp-next':'lp-prev'}${p?'':' dis'}" ${p?`onclick="LS.step(${p[0]},${p[1]},${fwd?1:0})"`:'disabled'} aria-label="${fwd?'Nächster Abschnitt':'Vorheriger Abschnitt'}${t?': '+esc(t):''}"><span class="lp-pl">${pre}</span><b class="lp-pt">${esc(t)}</b><kbd class="lp-key" aria-hidden="true">${fwd?'→':'←'}</kbd></button>`; };
+    body.innerHTML=`<div class="ls-rh"><div class="ls-rt"><span class="ls-meta">${esc(chLabel(r.d,r.c))} · Abschnitt ${r.i+1} von ${n}</span><button type="button" class="ls-jump" onclick="LS.sheet()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Springen</button></div><i class="ls-bar"><i style="width:${pct}%"></i></i><h2 class="ls-h">${esc(s.no)} ${esc(s.t)}</h2></div><article class="ls-art">${s.h}</article><i class="ls-end" aria-hidden="true"></i><nav class="lp-pg ls-pg">${nb(prev,0)}${nb(next,1)}</nav><p class="ls-hint">Zum Blättern nach links oder rechts wischen</p>`;
+    if(_sl){ body.classList.remove('ls-sl-l','ls-sl-r'); void body.offsetWidth; body.classList.add('ls-sl-'+_sl); _sl=''; }
     if(r.d==='ch'&&'IntersectionObserver' in window){
       _io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ markRead(r.d,r.c,r.i); _io.disconnect(); _io=null; } },{threshold:0});
       _io.observe(body.querySelector('.ls-end'));
     } else if(r.d==='ch') markRead(r.d,r.c,r.i);
   }
+  let _sl='';
+  function nbr(r,dir){
+    const D=data()[r.d], n=D[r.c].secs.length;
+    if(dir>0) return r.i<n-1?[r.c,r.i+1]:(r.c<D.length-1?[r.c+1,0]:null);
+    return r.i>0?[r.c,r.i-1]:(r.c>0?[r.c-1,D[r.c-1].secs.length-1]:null);
+  }
   function step(c,i,fwd){
     const r=NAV.top().r; if(fwd&&r.d==='ch') markRead(r.d,r.c,r.i);
+    _sl=fwd?'l':'r';
     swap('r',r.d,c,i);
   }
+  /* Pfeiltasten (PC): ← vorheriger, → nächster Abschnitt */
+  document.addEventListener('keydown',e=>{
+    if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey) return;
+    const v=document.getElementById('v-ls'); if(!v||!v.classList.contains('active')||!v.classList.contains('ls-reading')) return;
+    if(/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')||document.getElementById('ls-sheet')||(typeof LIGHTBOX!=='undefined'&&LIGHTBOX.isOpen())) return;
+    const top=NAV.top(), r=top&&top.r; if(!r||r.k!=='r') return;
+    const p=nbr(r,e.key==='ArrowRight'?1:-1); if(p){ e.preventDefault(); step(p[0],p[1],e.key==='ArrowRight'); }
+  });
+  /* Wischen: links = nächster Abschnitt, rechts = vorheriger (nicht ab dem linken Rand, der gehört der Zurück-Geste) */
+  (function(){
+    let x0=0,y0=0,t0=0,ok=false;
+    document.addEventListener('touchstart',e=>{
+      const v=document.getElementById('v-ls');
+      ok=!!v&&v.classList.contains('active')&&v.classList.contains('ls-reading')&&e.touches.length===1&&e.touches[0].clientX>=40&&!document.getElementById('ls-sheet')&&!(typeof LIGHTBOX!=='undefined'&&LIGHTBOX.isOpen());
+      if(ok){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); }
+    },{passive:true});
+    document.addEventListener('touchend',e=>{
+      if(!ok) return; ok=false;
+      const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+      if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6) return;
+      if(window.getSelection&&String(window.getSelection()).length) return;
+      const top=NAV.top(), r=top&&top.r; if(!r||r.k!=='r') return;
+      const p=nbr(r,dx<0?1:-1); if(p) step(p[0],p[1],dx<0);
+    },{passive:true});
+  })();
 
   /* ── Sprungblatt ── */
   function sheet(){
