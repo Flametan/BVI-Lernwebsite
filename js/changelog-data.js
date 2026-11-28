@@ -3,6 +3,7 @@ const CHANGELOG_ENTRIES=[
     {v:'3.3.3',ts:'2026-11-28T10:00',items:[
       'Prüfung: Neuer Reiter „Lernskript“ mit dem Lernskript (5 Kapitel, 17 Schemata) und dem Spickzettel zum Lesen am Handy. Mit Suche, „Weiterlesen“, Springen-Blatt und Lesefortschritt.',
       'Lernskript: Zwischen den Abschnitten lässt sich nach links und rechts wischen (am PC mit den Pfeiltasten); die Leiste „Vorheriger/Nächster Abschnitt“ sieht aus wie auf den Lernseiten. Die Schemata sind im dunklen Design abgedunkelt, auch in der Zoomansicht.',
+      'Animationen: Die Geräte-Einstellung „Bewegung reduzieren“ wird in der ganzen App (Seiten, Spiele, Lernseiten) nicht mehr beachtet; alle Animationen laufen immer.',
       'Lernskript: Beim Blättern wechselt nur noch der Text, die Seite lädt nicht mehr neu. Die Leiste „Vorheriger/Nächster Abschnitt“ sitzt ohne Lücke direkt auf der Tab-Leiste. Unter dem letzten Absatz bleibt nur noch ein kleiner Abstand zur Leiste.',
       'Prüfung: In den Fragen (Altklausuren, Klausurfragen, Übungsklausur) wechselst du mit einem Wisch nach links zur nächsten und nach rechts zur vorherigen Frage. Bei den Altklausur-Karten zählt ein Wisch nach links ohne Antwort als „Überspringen“. Der Inhalt folgt dabei dem Finger, gleitet beim Loslassen hinaus und der neue Inhalt von der anderen Seite herein; zu kurze Wische federn zurück. Das gilt auch für das Lernskript und läuft immer, unabhängig von der Geräte-Einstellung „Bewegung reduzieren“.',
     ]},

@@ -168,7 +168,7 @@ const STAGE = (function(){
   function create(canvas, ui, opt){
     opt = opt || {}; const L = FX.LICHT[opt.licht] || FX.LICHT.tag; NASS = !!L.nass; SCHILDER = [];
     const schilder = SCHILDER, wp = new THREE.Vector3();
-    const ruhig = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const ruhig = !!(window.matchMedia && false);
     const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, powerPreference:'high-performance' });   // wirft, wenn das Gerät kein WebGL kann
     renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = L.exp;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;

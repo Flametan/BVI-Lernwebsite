@@ -170,7 +170,7 @@ const MAHJONG=(function(){
    +'.mj-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;}'
    +'.mj-st div{background:var(--m-raised);border-radius:12px;padding:8px;}.mj-st b{display:block;font-size:1.2rem;color:var(--m-fg);}.mj-st span{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--m-muted);font-weight:700;}'
    +'.mj-win .pz-pri{width:100%;min-height:46px;}'
-   +'@media(prefers-reduced-motion:reduce){.mj *,.mj-win{animation:none!important;transition:none!important;}.mj-t.mj-out{display:none;}}';
+   +'';
   function ensureStyle(){
     if(document.getElementById(STYLE_ID)) return;
     var st=document.createElement('style'); st.id=STYLE_ID; st.textContent=CSS; document.head.appendChild(st);
@@ -371,7 +371,7 @@ const MAHJONG=(function(){
 
   function start(el){
     stop(); ensureStyle(); host=el; root=el;
-    RM=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    RM=!!(window.matchMedia&&false);
     setLayout((lget(OKEY,{})||{}).lv); build(); newGame();
     on(svg,'click',onClick); on(root,'click',onRoot); on(root,'keydown',onKey);
   }

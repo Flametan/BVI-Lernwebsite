@@ -169,7 +169,7 @@ const SUDOKU=(function(){
     +'.sd-act button{min-height:46px;}'
     +'.sd-spin{width:34px;height:34px;border-radius:50%;border:4px solid var(--m-line,#555);border-top-color:var(--m-accent,#ffa31a);animation:sd-rot .9s linear infinite;}'
     +'@keyframes sd-rot{to{transform:rotate(360deg);}}'
-    +'@media (prefers-reduced-motion:reduce){.sd-c.fl,.sd-c.wv,.sd-spin{animation:none;}.sd-pb:active{transform:none;}.sd-sw i,.sd-sw i:after{transition:none;}}';
+    +'';
     document.head.appendChild(st);
   }
   function build(){
@@ -375,7 +375,7 @@ const SUDOKU=(function(){
   function on(t,ev,fn,o){ t.addEventListener(ev,fn,o); handlers.push([t,ev,fn,o]); }
 
   function start(host){
-    stop(); ensureCss(); root=host; RM=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    stop(); ensureCss(); root=host; RM=!!(window.matchMedia&&false);
     var o=lget(OKEY,{}); lvl=LV.indexOf(o.lvl)>=0?o.lvl:'leicht'; showErr=!!o.err; notesMode=false;
     build(); on(root,'click',onRoot); on(document,'keydown',onKey); on(document,'visibilitychange',onVis); on(window,'pagehide',onHide);
     var L=load(); if(L) resume(L); else newGame();

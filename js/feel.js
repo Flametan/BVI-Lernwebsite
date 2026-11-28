@@ -2,7 +2,7 @@
    Schwung nach dem Loslassen und unterbrechbare Seitenwechsel. Alles optional: ohne Element.animate bleibt es beim bisherigen CSS. */
 const FEEL=(function(){
   const WA=typeof Element!=='undefined'&&typeof Element.prototype.animate==='function';
-  const rm=()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+  const rm=()=>{ try{ return false; }catch(e){ return false; } };
   const SPRING_L='linear(0,0.0461,0.1541,0.2893,0.429,0.5596,0.6736,0.7684,0.8437,0.9012,0.9434,0.973,0.9927,1.0049,1.0116,1.0146,1.0151,1.0141,1.0124,1.0103,1.0082,1.0062,1.0046,1.0032,1.0021,1.0013,1)';
   let SPRING='cubic-bezier(.34,1.3,.64,1)';
   try{ if(CSS.supports('animation-timing-function',SPRING_L)) SPRING=SPRING_L; }catch(e){}

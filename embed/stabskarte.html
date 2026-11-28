@@ -272,7 +272,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .panel>.btn,.card>.btn,.pad>.btn,.plan-grid>div>.btn,.bd-act,[data-act="qnew"],[data-act="g-new"],[data-act="plan-all"],[data-act="kadd"]{display:block;margin-left:auto}
 .btnbar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 footer{border-top:1px solid var(--line);padding:16px 0 30px;color:var(--mute);font-size:13px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
 
 /* Einbettung in die B-VI-App (iframe, ?embed=1): Kopf und Fuß entfallen, Farben kommen aus der App */
 html.emb .top,html.emb footer{display:none}
@@ -563,7 +563,7 @@ function renderStab(){
 }
 $('#panel-stab').addEventListener('click',e=>{const b=e.target.closest('[data-act="sg"]');if(!b)return;selS=b.dataset.id;renderStab();
   const nb=$(`#panel-stab .sbox[data-id="${selS}"]`);if(nb&&e.target.closest('.sbox'))nb.focus();
-  if(window.innerWidth<1000){const d=$('#stab-det');if(d)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}});
+  if(window.innerWidth<1000){const d=$('#stab-det');if(d)d.scrollIntoView({behavior:false?'auto':'smooth',block:'start'});}});
 $('#panel-stab').addEventListener('keydown',e=>{const b=e.target.closest('.nd');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selS=b.dataset.id;renderStab();$(`#panel-stab .nd[data-id="${selS}"]`).focus();}});
 renderStab();
 
