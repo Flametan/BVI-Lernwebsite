@@ -68,7 +68,16 @@ const LS=(function(){
   /* ── Navigation ── */
   function label(k,d,c,i){ return k==='c'?'Kapitel '+data()[d][c].n:data()[d][c].secs[i].t; }
   function go(k,d,c,i){ i=i||0; NAV.go('v-ls',label(k,d,c,i),{k,d,c,i}); }
-  function swap(k,d,c,i){ NAV.replace('v-ls',label(k,d,c,i),{k,d,c,i}); }
+  function swap(k,d,c,i){
+    if(NAV.swap&&k==='r'){ NAV.swap('v-ls',label(k,d,c,i),{k,d,c,i}); render(); window.scrollTo(0,0); const v=$('v-ls'); if(v) v.scrollTop=0; }
+    else NAV.replace('v-ls',label(k,d,c,i),{k,d,c,i});
+  }
+  /* Leiste sitzt genau auf der Oberkante der Tab-Leiste (deren Höhe ist nicht überall 62 px) */
+  function place(){
+    const v=$('v-ls'), tb=document.getElementById('m-tabbar'); if(!v) return;
+    if(tb&&tb.offsetHeight) v.style.setProperty('--ls-tb',(Math.ceil(Math.max(tb.offsetHeight,window.innerHeight-tb.getBoundingClientRect().top))-1)+'px'); else v.style.removeProperty('--ls-tb');
+  }
+  window.addEventListener('resize',()=>requestAnimationFrame(place));
 
   /* ── Seite v-ls ── */
   const $=id=>document.getElementById(id);
@@ -88,7 +97,7 @@ const LS=(function(){
       return;
     }
     const s=ch.secs[r.i]; if(!s){ swap('c',r.d,r.c,0); return; }
-    v.classList.add('ls-reading');
+    v.classList.add('ls-reading'); place(); requestAnimationFrame(place);
     jset(KL,{d:r.d,c:r.c,i:r.i});
     const n=ch.secs.length, pct=Math.round((r.i+1)/n*100);
     const prev=nbr(r,-1), next=nbr(r,1);

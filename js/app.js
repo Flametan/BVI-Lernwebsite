@@ -115,6 +115,8 @@ const NAV = (function(){
     parent(){ return stack.length>1?stack[stack.length-2].id:null; },
     // Aktuelle Seite durch eine andere ersetzen (Kapitel-Blättern über Seitengrenzen), ohne neuen Verlaufseintrag
     replace(id,label,r){ _dir='forward'; const e=r?{id,label,r}:{id,label}; if(stack.length) stack[stack.length-1]=e; else stack=[e]; try{ history.replaceState(Object.assign({},history.state||{},{stack:[...stack]}),''); }catch(e){} show(id); },
+    // wie replace, aber ohne die Seite neu einzublenden (Aufrufer zeichnet den Inhalt selbst neu)
+    swap(id,label,r){ const e=r?{id,label,r}:{id,label}; if(stack.length) stack[stack.length-1]=e; else stack=[e]; try{ history.replaceState(Object.assign({},history.state||{},{stack:[...stack]}),''); }catch(x){} },
     _restoreStack(s){ _dir='back'; stack=s; show(s.length?s[s.length-1].id:'v-home'); }
   };
 })();
