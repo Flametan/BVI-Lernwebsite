@@ -51,7 +51,7 @@ const REIHENFOLGE=(function(){
   const lget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
   const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const say=m=>{ if(typeof A11Y!=='undefined') A11Y.say(m); };
-  const reduced=()=>{ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+  const reduced=()=>{ try{ return false; }catch(e){ return false; } };
   const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
   let el=null, S=null, drag=null, deck=[];
@@ -99,7 +99,7 @@ const REIHENFOLGE=(function(){
 .rf-start .rf-flame{font-size:2.4rem;line-height:1;}
 .rf-start p{margin:0;color:var(--m-muted,#999);font-size:.92rem;line-height:1.5;max-width:420px;}
 .rf-start .pz-pri{min-width:200px;min-height:46px;}
-@media(prefers-reduced-motion:reduce){.rf-row,.rf-row.shift{transition:none!important;}}
+
 @media(min-width:700px){.rf-main{font-size:1rem;}}
 `;
     document.head.appendChild(st);

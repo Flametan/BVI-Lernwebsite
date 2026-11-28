@@ -230,7 +230,7 @@
       #sk[data-t=home] .sk-yh{margin-top:0;}#sk[data-t=home] .sk-st+.sk-yh{margin-top:18px;}
     }
       </style>
-  <script>window.SK=function(){var e=document.getElementById('sk');if(!e||e.getAttribute('data-go'))return;e.setAttribute('data-go','1');var rm=false;try{rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(x){}
+  <script>window.SK=function(){var e=document.getElementById('sk');if(!e||e.getAttribute('data-go'))return;e.setAttribute('data-go','1');var rm=false;try{rm=false;}catch(x){}
   if(!rm){try{var W=window.innerWidth||1000,H=window.innerHeight||800,mx=0,bs=e.querySelectorAll('i,.sk-card,.sk-rail,.sk-tabs');for(var n=0;n<bs.length;n++){var b=bs[n],r=b.getBoundingClientRect();if(!r.width||!r.height)continue;var d=Math.round(Math.max(0,Math.min(1,r.top/H))*220+Math.max(0,Math.min(1,r.left/W))*40);b.style.setProperty('--fd',d+'ms');if(d>mx)mx=d;if(r.width>=56&&r.height>=16&&!b.classList.contains('sk-rail')&&!b.classList.contains('sk-tabs'))b.classList.add('cm');}e.classList.add('comet');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},mx+950);return;}catch(x){e.classList.remove('comet');}}
   e.classList.add('out');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);},320);};setTimeout(function(){window.SK();},12000);</script>
   <link rel="icon" id="fav" type="image/svg+xml" href="icons/icon-512.svg"/>

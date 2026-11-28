@@ -118,7 +118,7 @@ button{font:inherit;color:inherit;cursor:pointer;}
 .r-badges{display:flex;flex-wrap:wrap;gap:8px;}
 .r-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
 .r-btns .btn{flex:1 1 120px;}
-@media (prefers-reduced-motion:no-preference){ .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1);} @keyframes up{from{transform:translateY(16px);opacity:0;}} }
+@media all{ .sheet{animation:up .22s cubic-bezier(.2,.8,.2,1);} @keyframes up{from{transform:translateY(16px);opacity:0;}} }
 
 /* Pausenmenü, Überblendung beim Geschosswechsel */
 .row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;border-top:1px solid var(--line);}
@@ -157,7 +157,7 @@ button{font:inherit;color:inherit;cursor:pointer;}
 .blitz{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 30px rgba(200,40,40,.75);transition:opacity .5s ease-out;}
 .blitz.on{opacity:1;transition:none;}
 .blitz.gut{box-shadow:inset 0 0 90px 20px rgba(40,170,90,.6);}
-@media (prefers-reduced-motion:no-preference){ .rec i{animation:rec 1s steps(2) infinite;} @keyframes rec{50%{opacity:.25;}} .brief{animation:up .3s cubic-bezier(.2,.8,.2,1);} }
+@media all{ .rec i{animation:rec 1s steps(2) infinite;} @keyframes rec{50%{opacity:.25;}} .brief{animation:up .3s cubic-bezier(.2,.8,.2,1);} }
 
 /* Neue Aufgabenarten */
 .q-bild{margin-bottom:10px;color:var(--fg);}

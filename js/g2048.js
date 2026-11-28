@@ -31,7 +31,7 @@ const G2048=(function(){
   const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const ldel=k=>{try{localStorage.removeItem(k);}catch(e){}};
   const say=m=>{ if(typeof A11Y!=='undefined') A11Y.say(m); };
-  const reduced=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduced=()=>!!(window.matchMedia&&false);
   const rnd=n=>Math.floor(Math.random()*n);
 
   const CSS=`
@@ -89,10 +89,7 @@ const G2048=(function(){
 .g48-leg li i{flex:none;width:46px;text-align:center;font-style:normal;font-weight:800;font-size:.78rem;border-radius:8px;padding:5px 0;background:linear-gradient(160deg,var(--b2),var(--b1));color:var(--f);}
 .g48-leg li small{margin-left:auto;color:var(--m-dim,#777);font-size:.72rem;text-align:right;}
 @media(max-width:420px){.g48-hud b{font-size:1rem;}}
-@media(prefers-reduced-motion:reduce){
-  .g48-t{transition:none;}
-  .g48-new .g48-i,.g48-pop .g48-i,.g48-ov{animation:none;}
-}`;
+`;
 
   let el=null, S=null, kd=null, deadT=null, els=new Map(), dead=[], uid=0, boardEl=null;
 

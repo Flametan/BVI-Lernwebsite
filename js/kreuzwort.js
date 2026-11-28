@@ -163,7 +163,7 @@ STROM|Fließt durch das Kabel, gemessen in Ampere`.split('\n').map(l=>{ const i=
   const isoDate=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   const today=()=>isoDate(new Date());
   const yesterday=s=>{ const p=s.split('-'); return isoDate(new Date(+p[0],+p[1]-1,+p[2]-1)); };
-  const reduced=()=>{ try{ return !!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } };
+  const reduced=()=>{ try{ return !!(window.matchMedia&&false); }catch(e){ return false; } };
 
   /* ---------- Zufall ---------- */
   function hashStr(s){ let h=1779033703^s.length; for(let i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),3432918353); h=(h<<13)|(h>>>19); } h=Math.imul(h^(h>>>16),2246822507); h=Math.imul(h^(h>>>13),3266489909); return (h^(h>>>16))>>>0; }
@@ -312,7 +312,7 @@ STROM|Fließt durch das Kabel, gemessen in Ampere`.split('\n').map(l=>{ const i=
 .kw-cell.wv{animation:kw-wave .5s ease-out both;}
 @keyframes kw-pop{from{transform:scale(.55);}to{transform:scale(1);}}
 @keyframes kw-wave{0%{transform:scale(1);}45%{transform:scale(1.22);}100%{transform:scale(1);}}
-@media (prefers-reduced-motion:reduce){.kw-cell.pop .kw-l,.kw-cell.wv{animation:none;}}
+
 .kw-cur{min-height:3.1em;display:flex;flex-direction:column;justify-content:center;gap:2px;}
 .kw-cur small{color:var(--m-accent-fg,#ffa31a);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;}
 .kw-cur span{font-weight:600;line-height:1.35;}

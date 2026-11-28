@@ -1906,7 +1906,7 @@ html,body,*{-webkit-tap-highlight-color:transparent;}
 .m-lc-go .m-lc-pt{transform-box:fill-box;transform-origin:center;animation:m-lcp .4s cubic-bezier(.3,1.4,.5,1) both;}
 @keyframes m-lcs{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 @keyframes m-lcp{from{opacity:0;transform:scale(.4);}to{opacity:1;transform:scale(1);}}
-@media(prefers-reduced-motion:reduce){.m-lc-go .m-lc-clip,.m-lc-go .m-lc-pt{animation:none;}}
+
 .m-hr{height:1px;background:var(--m-line);margin:12px 0;}
 .m-chart2 .m-row{padding:0;min-height:0;}
 .m-mods{background:transparent;padding:0;}
@@ -4112,7 +4112,7 @@ html:root svg.d2 .nut{fill:#1b1b1b;font-weight:700;}
 .pz-tabs{position:relative;gap:6px;background:var(--m-raised);border-radius:99px;padding:4px;flex-wrap:nowrap;}
 .pz-tabs button{position:relative;min-height:40px;font-size:.92rem;font-weight:700;border-radius:99px;transition:color .25s;}
 .pz-tabs button.on{background:none;color:var(--m-fg);}
-@media (prefers-reduced-motion:reduce){.pz-tabs .rk-pill{transition:none;}}
+
 .pz-hub a.pz-tile{text-decoration:none;color:var(--m-fg);}
 .pz-hub a.pz-tile.hero{color:var(--m-on-accent,#1c1c1c);}
 .pz-hub a.pz-tile.pz-sim{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;min-height:0;}
@@ -4202,7 +4202,7 @@ html:root svg.d2 .nut{fill:#1b1b1b;font-weight:700;}
 .md-x:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 .md-txt.in h3,.md-txt.in small{opacity:1;transform:none;}
 .md-txt.in .md-x{opacity:1;}
-@media (prefers-reduced-motion:reduce){.md-ov,.md-txt h3,.md-txt small,.md-x{transition-duration:.01s;transition-delay:0s;}.md-flat.md-pop svg{animation:none;}}
+
 .pz-card .pz-chip{margin-top:12px;}
 .pz-lgo{min-height:52px;max-width:560px;width:100%;justify-content:center;align-items:center;text-align:center;}
 /* Pausenraum: Spielkarten mit Bestleistung und Rang-Marke */
@@ -4217,7 +4217,7 @@ html:root svg.d2 .nut{fill:#1b1b1b;font-weight:700;}
 .pz-edit .pz-gc>*{pointer-events:none;}
 .pz-edit .pz-gc.pz-drag{animation:none;cursor:grabbing;z-index:20;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.4);outline-style:solid;opacity:.95;}
 @keyframes pz-wob{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
-@media(prefers-reduced-motion:reduce){.pz-edit .pz-gc{animation:none;}}
+
 .pz-gm{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0;text-align:left;background:none;border:0;padding:0;color:var(--m-fg);font:inherit;cursor:pointer;}
 .pz-gm:focus-visible{outline:2px solid var(--m-accent);outline-offset:4px;border-radius:10px;}
 .pz-gh{display:flex;align-items:center;gap:8px;min-width:0;}
@@ -4491,7 +4491,7 @@ html:root svg.d2 .nut{fill:#1b1b1b;font-weight:700;}
 .sync-pn .sync-warn{margin:0;}
 .sync-step{animation:accin .22s ease-out;}
 .acc-card.acc-sub{animation:accin .22s ease-out;}
-@media(prefers-reduced-motion:reduce){.sync-step,.acc-card.acc-sub{animation:none;}}
+
 
 /* ── Account-Menü ── */
 .m-hacc{position:relative;}
@@ -5065,7 +5065,7 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 .g-r3[data-h],.g-wl .r[data-h]{cursor:help;-webkit-tap-highlight-color:transparent;}
 .g-tip{position:fixed;z-index:10000;left:0;top:0;padding:8px 11px;border-radius:10px;background:var(--m-fg);color:var(--m-bg);font-size:.78rem;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 4px 16px rgba(0,0,0,.3);}
 .g-tip.on{opacity:1;}
-@media(prefers-reduced-motion:reduce){.g-tip{transition:none;}}
+
 .g-sl{overflow:hidden;margin:0 -16px;}
 .g-trk{display:flex;width:200%;transition:transform .4s cubic-bezier(.3,.9,.3,1);}
 .g-trk>*{flex:0 0 50%;box-sizing:border-box;padding:0 16px;}
@@ -5073,7 +5073,7 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 .g-d3:not(.wo) .g-w3,.g-d3.wo .g-top{visibility:hidden;transition:visibility 0s .4s;}
 .g-wr{display:flex;align-items:center;gap:10px;}
 .g-wl{display:none;}
-@media(prefers-reduced-motion:reduce){.g-trk,.g-wsum svg{transition:none;}}
+
 .g-tbar{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;color:var(--m-fg);font-family:inherit;text-align:left;cursor:pointer;border-radius:16px;}
 .g-tbar:focus-visible{outline:2px solid var(--m-accent);outline-offset:2px;}
 .g-rg{position:relative;flex:none;width:38px;height:38px;display:grid;place-items:center;}
@@ -5093,7 +5093,7 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 .g-today .g-tasks li{min-height:30px;}
 .g-tlinks{display:flex;gap:8px;margin-top:10px;}
 .g-tlinks .g-lk{flex:1;min-height:40px;border:0;border-radius:99px;background:var(--m-accent);color:var(--m-on-accent,#1c1c1c);font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;}
-@media (prefers-reduced-motion:reduce){.g-rg-v,.g-tdc{transition:none;}}
+
 /* Startseite ab Tablet: „Heute“-Leiste links unter der Kopfkarte, rechts daneben das Diagramm; aufgeklappt eine Spalte */
 @media(min-width:701px){
   #m-home .m-hgrid{grid-template-rows:auto auto auto auto;}
@@ -5165,7 +5165,7 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 .rk-tabs button{position:relative;flex:1;border:0;background:none;color:var(--m-muted);font:inherit;font-weight:700;font-size:.85rem;min-height:38px;border-radius:99px;cursor:pointer;transition:color .25s;}
 .rk-tabs button.on{color:var(--m-fg);}
 .rk-body{transition:opacity .2s;}.rk-body.busy{opacity:.45;}
-@media (prefers-reduced-motion:reduce){.rk-pill,.rk-tabs button,.rk-body{transition:none;}}
+
 .rk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
 .rk-list li{display:flex;align-items:center;gap:12px;height:55px;min-height:55px;padding:0 12px;border-radius:14px;font-size:1rem;}
 .rk-list li .rk-av{width:40px;height:40px;font-size:.9rem;}
@@ -5236,7 +5236,7 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
   .pz-shc{margin-top:10px;}
 }
 /* Beim Öffnen blendet das Fenster in der Bildschirmmitte langsam ein, der Hintergrund dunkelt ab */
-@media(prefers-reduced-motion:no-preference){
+@media all{
   .pz-sh.pz-in .pz-shp{animation:pzIn .5s ease-out both;}
   .pz-sh.pz-in .pz-shd{animation:pzFade .5s ease-out both;}
 }

@@ -142,7 +142,7 @@ const HANGMAN=(function(){
 +'.hm-start{align-items:center;text-align:center;gap:12px;padding:22px 16px;}'
 +'.hm-start h3{margin:0;font-size:1.3rem;}.hm-start p{margin:0;color:var(--m-muted,#999);line-height:1.45;font-size:.92rem;}'
 +'.hm-start .pz-pri{align-self:stretch;min-height:48px;}'
-+'@media(prefers-reduced-motion:reduce){.hm-f path,.hm-smoke circle,.hm-c.pop{animation:none!important;}.hm-f,.hm-lad,.hm-smoke,.hm-spray,.hm-meter i{transition:none!important;}}';
++'';
     document.head.appendChild(s);
   }
 

@@ -9,7 +9,7 @@ const MEDAL=(function(){
   const COUNT={1:140,2:90,3:64};
   let cur=null,jsP=null;
   const loadThree=()=>window.THREE?Promise.resolve():(jsP||(jsP=new Promise((ok,no)=>{const x=document.createElement('script');x.src='js/three.min.js';x.onload=ok;x.onerror=()=>{jsP=null;x.remove();no();};document.body.appendChild(x);})));
-  const reduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+  const reduced=()=>{try{return false;}catch(e){return false;}};
 
   function faceTex(n,bump){
     const s=512,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),k=COL[n];

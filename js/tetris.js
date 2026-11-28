@@ -22,7 +22,7 @@ const TETRIS=(function(){
   const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const say=m=>{ if(typeof A11Y!=='undefined') A11Y.say(m); };
   const fmt=n=>Number(n).toLocaleString('de-DE');
-  const reduced=()=>{ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } };
+  const reduced=()=>{ try{ return false; }catch(e){ return false; } };
   const speedFor=lv=>Math.max(70,820-(lv-1)*68);
 
   let el=null, S=null, raf=0, last=0, cv=null, ctx=null, nx=null, hd=null, kd=null, ku=null, vis=null, rs=null;
