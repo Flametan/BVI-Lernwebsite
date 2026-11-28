@@ -3736,7 +3736,6 @@ const ONBOARD=(function(){
 /* Wischen mit Rückmeldung: der Inhalt folgt dem Finger, gleitet beim Loslassen hinaus und der neue von der Gegenseite herein.
    opts.pick(e) → {els,next,prev} oder null (bei touchstart), opts.els() → Elemente nach dem Wechsel, opts.go(dir) wechselt (1 = weiter, -1 = zurück) */
 const SWFX=(function(){
-  const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const set=(els,tr,tf,op)=>els.forEach(el=>{ el.style.transition=tr; el.style.transform=tf; el.style.opacity=op; });
   const clear=els=>els.forEach(el=>{ el.style.transition=''; el.style.transform=''; el.style.opacity=''; el.style.willChange=''; });
   function bind(o){
@@ -3752,7 +3751,7 @@ const SWFX=(function(){
       if(!c||busy) return;
       const dx=e.touches[0].clientX-x0, dy=e.touches[0].clientY-y0;
       if(lock===null&&Math.max(Math.abs(dx),Math.abs(dy))>12) lock=Math.abs(dx)>Math.abs(dy)*1.3?'h':'v';
-      if(lock!=='h'||reduce()) return;
+      if(lock!=='h') return;
       const ok=dx<0?c.next:c.prev, k=ok?.55:.15;
       c.els.forEach(el=>{ el.style.willChange='transform'; el.style.transition='none'; el.style.transform='translateX('+(dx*k)+'px)'; el.style.opacity=String(1-Math.min(.45,Math.abs(dx)/450)); });
     },{passive:true});
@@ -3762,7 +3761,6 @@ const SWFX=(function(){
       const ok=!cancel&&lock==='h'&&Date.now()-t0<700&&Math.abs(dx)>=60&&Math.abs(dx)>=Math.abs(dy)*1.6&&(dx<0?C.next:C.prev)&&!(window.getSelection&&String(window.getSelection()).length);
       if(!ok){ if(lock==='h') set(C.els,'transform .2s cubic-bezier(.2,.9,.3,1),opacity .2s','','' ); setTimeout(()=>clear(C.els),230); return; }
       const dir=dx<0?1:-1, off=dir*70;
-      if(reduce()){ o.go(dir); clear(C.els); return; }
       busy=true;
       set(C.els,'transform .12s ease-in,opacity .12s','translateX('+(-off)+'px)','0');
       setTimeout(()=>{
