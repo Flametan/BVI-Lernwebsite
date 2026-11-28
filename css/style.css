@@ -5301,6 +5301,15 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 .ls-l{display:block;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted);margin-top:4px;}
 .ls-grp{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m-accent);padding:6px 2px 0;}
 .ls-end{display:block;height:1px;}
+.ls-hint{text-align:center;font-size:.76rem;color:var(--m-muted);margin:12px 0 0;}
+.ls-sl-l .ls-rh,.ls-sl-l .ls-art{animation:lsSl .28s ease-out;}
+.ls-sl-r .ls-rh,.ls-sl-r .ls-art{animation:lsSr .28s ease-out;}
+@keyframes lsSl{from{opacity:0;transform:translateX(28px);}to{opacity:1;transform:none;}}
+@keyframes lsSr{from{opacity:0;transform:translateX(-28px);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.ls-sl-l .ls-rh,.ls-sl-l .ls-art,.ls-sl-r .ls-rh,.ls-sl-r .ls-art{animation:none;}}
+/* Schemata im dunklen Design: weißer Grund wird dunkel, Farbtöne bleiben (Helligkeit invertiert, Farbton zurückgedreht) – auch in der Bildansicht */
+html[data-theme="dark"] .ls-fig img.pdf-img,html[data-theme="dark"] img.lb-img[src*="img/lernskript/"]{filter:invert(.9) hue-rotate(180deg);background:#fff;}
+html[data-theme="dark"] .ls-fig img.pdf-img{box-shadow:none;}
 .ls-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
 .ls-nb{display:flex;align-items:center;gap:8px;font:inherit;color:var(--m-fg);text-align:left;border:0;background:var(--m-card);border-radius:14px;padding:10px 12px;min-height:56px;cursor:pointer;min-width:0;}
 .ls-nb.nx{text-align:right;justify-content:flex-end;grid-column:2;}
