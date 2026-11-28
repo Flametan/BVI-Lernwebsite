@@ -5301,6 +5301,9 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 .ls-l{display:block;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted);margin-top:4px;}
 .ls-grp{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m-accent);padding:6px 2px 0;}
 .ls-end{display:block;height:1px;}
+.ls-pg{margin-top:22px;border:1px solid var(--m-line);border-radius:16px;}
+.ls-pg .lp-pt:empty{display:none;}
+.ls-pg button{min-height:52px;}
 .ls-hint{text-align:center;font-size:.76rem;color:var(--m-muted);margin:12px 0 0;}
 .ls-sl-l .ls-rh,.ls-sl-l .ls-art{animation:lsSl .28s ease-out;}
 .ls-sl-r .ls-rh,.ls-sl-r .ls-art{animation:lsSr .28s ease-out;}
