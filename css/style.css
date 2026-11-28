@@ -5317,7 +5317,6 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 .ls-sl-r .ls-rh,.ls-sl-r .ls-art{animation:lsSr .28s ease-out;}
 @keyframes lsSl{from{opacity:0;transform:translateX(28px);}to{opacity:1;transform:none;}}
 @keyframes lsSr{from{opacity:0;transform:translateX(-28px);}to{opacity:1;transform:none;}}
-@media(prefers-reduced-motion:reduce){.ls-sl-l .ls-rh,.ls-sl-l .ls-art,.ls-sl-r .ls-rh,.ls-sl-r .ls-art{animation:none;}}
 /* Schemata im dunklen Design: weißer Grund wird dunkel, Farbtöne bleiben (Helligkeit invertiert, Farbton zurückgedreht) – auch in der Bildansicht */
 html[data-theme="dark"] .ls-fig img.pdf-img,html[data-theme="dark"] img.lb-img[src*="img/lernskript/"]{filter:invert(.9) hue-rotate(180deg);background:#fff;}
 html[data-theme="dark"] .ls-fig img.pdf-img{box-shadow:none;}
