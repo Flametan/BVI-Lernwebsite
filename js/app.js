@@ -3950,12 +3950,15 @@ function makeQuiz(cfg){
   function initTouch(){
     const card=$('quiz-learn-inner');if(!card)return;
     let sx=0,sy=0;
-    card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+    let skipIt=false;
+    card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;skipIt=sx<40||!!(e.target.closest&&e.target.closest('textarea,input,.tbl-wrap'));},{passive:true});
     card.addEventListener('touchend',e=>{
-      if(_mode!=='learn'||!curQ())return;
+      if(_mode!=='learn'||!curQ()||skipIt)return;
+      if(window.getSelection&&String(window.getSelection()).length)return;
       const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
       if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*0.75)return;
-      if(dx<0){if(_answered)self.next();}else{if(_cur>0)self.back();}
+      // links: nächste Frage (unbeantwortet = überspringen), rechts: zurück
+      if(dx<0){if(_answered)self.next();else self.skip();}else{if(_cur>0)self.back();}
     },{passive:true});
   }
 
@@ -7410,6 +7413,26 @@ const VIEWS=(function(){
     // alle Ansichten einsetzen und fertig nachbearbeiten (Tests)
     hydrateAll(){ ensureAll(); document.querySelectorAll('.view').forEach(enhance); afterAll(); }
   };
+})();
+
+/* Klausurfragen (FeuAK) und Übungsklausur: nach links wischen = nächste Frage, nach rechts = vorherige */
+(function(){
+  const HOSTS=[['kf-content','kf-ta',()=>KF_QUIZ],['uk-content','uk-ta',()=>UEBUNGSKLAUSUR]];
+  let x0=0,y0=0,t0=0,h=null;
+  document.addEventListener('touchstart',e=>{
+    h=null; if(e.touches.length!==1||e.touches[0].clientX<40) return;
+    const t=e.target; if(!t.closest||t.closest('textarea,input,.tbl-wrap,button')) return;
+    for(const H of HOSTS){ const c=document.getElementById(H[0]); if(c&&c.contains(t)&&document.getElementById(H[1])&&!(typeof OVL!=='undefined'&&OVL.any())){ h=H; break; } }
+    if(h){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); }
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(!h) return; const H=h; h=null;
+    const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
+    if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6) return;
+    if(window.getSelection&&String(window.getSelection()).length) return;
+    const Q=H[2](); if(!Q||!document.getElementById(H[1])) return;
+    if(dx<0) Q.nextQ(); else Q.prevQ();
+  },{passive:true});
 })();
 
 window.RAIL=RAIL;
