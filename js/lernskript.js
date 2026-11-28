@@ -117,9 +117,9 @@ const LS=(function(){
     if(dir>0) return r.i<n-1?[r.c,r.i+1]:(r.c<D.length-1?[r.c+1,0]:null);
     return r.i>0?[r.c,r.i-1]:(r.c>0?[r.c-1,D[r.c-1].secs.length-1]:null);
   }
-  function step(c,i,fwd){
+  function step(c,i,fwd,quiet){
     const r=NAV.top().r; if(fwd&&r.d==='ch') markRead(r.d,r.c,r.i);
-    _sl=fwd?'l':'r';
+    _sl=quiet?'':(fwd?'l':'r');
     swap('r',r.d,c,i);
   }
   /* Pfeiltasten (PC): ← vorheriger, → nächster Abschnitt */
@@ -131,22 +131,17 @@ const LS=(function(){
     const p=nbr(r,e.key==='ArrowRight'?1:-1); if(p){ e.preventDefault(); step(p[0],p[1],e.key==='ArrowRight'); }
   });
   /* Wischen: links = nächster Abschnitt, rechts = vorheriger (nicht ab dem linken Rand, der gehört der Zurück-Geste) */
-  (function(){
-    let x0=0,y0=0,t0=0,ok=false;
-    document.addEventListener('touchstart',e=>{
+  const artEls=()=>['.ls-h','.ls-art'].map(s=>document.querySelector('#ls-body '+s)).filter(Boolean);
+  if(typeof SWFX!=='undefined') SWFX.bind({
+    pick(e){
       const v=document.getElementById('v-ls');
-      ok=!!v&&v.classList.contains('active')&&v.classList.contains('ls-reading')&&e.touches.length===1&&e.touches[0].clientX>=40&&!document.getElementById('ls-sheet')&&!(typeof LIGHTBOX!=='undefined'&&LIGHTBOX.isOpen());
-      if(ok){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); }
-    },{passive:true});
-    document.addEventListener('touchend',e=>{
-      if(!ok) return; ok=false;
-      const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
-      if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6) return;
-      if(window.getSelection&&String(window.getSelection()).length) return;
-      const top=NAV.top(), r=top&&top.r; if(!r||r.k!=='r') return;
-      const p=nbr(r,dx<0?1:-1); if(p) step(p[0],p[1],dx<0);
-    },{passive:true});
-  })();
+      if(!v||!v.classList.contains('active')||!v.classList.contains('ls-reading')||document.getElementById('ls-sheet')) return null;
+      const top=NAV.top(), r=top&&top.r; if(!r||r.k!=='r') return null;
+      return {els:artEls(),next:!!nbr(r,1),prev:!!nbr(r,-1)};
+    },
+    els:artEls,
+    go(dir){ const top=NAV.top(), r=top&&top.r; if(!r||r.k!=='r') return; const p=nbr(r,dir); if(p) step(p[0],p[1],dir>0,true); }
+  });
 
   /* ── Sprungblatt ── */
   function sheet(){

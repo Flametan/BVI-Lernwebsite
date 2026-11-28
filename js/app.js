@@ -3733,6 +3733,53 @@ const ONBOARD=(function(){
 /* ──────────────────────────────────────────────
    QUIZ – Altklausur Quiz
 ────────────────────────────────────────────────── */
+/* Wischen mit Rückmeldung: der Inhalt folgt dem Finger, gleitet beim Loslassen hinaus und der neue von der Gegenseite herein.
+   opts.pick(e) → {els,next,prev} oder null (bei touchstart), opts.els() → Elemente nach dem Wechsel, opts.go(dir) wechselt (1 = weiter, -1 = zurück) */
+const SWFX=(function(){
+  const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const set=(els,tr,tf,op)=>els.forEach(el=>{ el.style.transition=tr; el.style.transform=tf; el.style.opacity=op; });
+  const clear=els=>els.forEach(el=>{ el.style.transition=''; el.style.transform=''; el.style.opacity=''; el.style.willChange=''; });
+  function bind(o){
+    let c=null,x0=0,y0=0,t0=0,lock=null,busy=false;
+    document.addEventListener('touchstart',e=>{
+      c=null; lock=null; if(busy||e.touches.length!==1||e.touches[0].clientX<40) return;
+      const t=e.target; if(!t.closest||t.closest('textarea,input,select,.tbl-wrap,.ls-sheet')) return;
+      if(typeof OVL!=='undefined'&&OVL.any&&OVL.any()) return;
+      if(typeof LIGHTBOX!=='undefined'&&LIGHTBOX.isOpen&&LIGHTBOX.isOpen()) return;
+      c=o.pick(e); if(c){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); }
+    },{passive:true});
+    document.addEventListener('touchmove',e=>{
+      if(!c||busy) return;
+      const dx=e.touches[0].clientX-x0, dy=e.touches[0].clientY-y0;
+      if(lock===null&&Math.max(Math.abs(dx),Math.abs(dy))>12) lock=Math.abs(dx)>Math.abs(dy)*1.3?'h':'v';
+      if(lock!=='h'||reduce()) return;
+      const ok=dx<0?c.next:c.prev, k=ok?.55:.15;
+      c.els.forEach(el=>{ el.style.willChange='transform'; el.style.transition='none'; el.style.transform='translateX('+(dx*k)+'px)'; el.style.opacity=String(1-Math.min(.45,Math.abs(dx)/450)); });
+    },{passive:true});
+    function end(e,cancel){
+      if(!c) return; const C=c; c=null;
+      const dx=(e.changedTouches?e.changedTouches[0].clientX:x0)-x0, dy=(e.changedTouches?e.changedTouches[0].clientY:y0)-y0;
+      const ok=!cancel&&lock==='h'&&Date.now()-t0<700&&Math.abs(dx)>=60&&Math.abs(dx)>=Math.abs(dy)*1.6&&(dx<0?C.next:C.prev)&&!(window.getSelection&&String(window.getSelection()).length);
+      if(!ok){ if(lock==='h') set(C.els,'transform .2s cubic-bezier(.2,.9,.3,1),opacity .2s','','' ); setTimeout(()=>clear(C.els),230); return; }
+      const dir=dx<0?1:-1, off=dir*70;
+      if(reduce()){ o.go(dir); clear(C.els); return; }
+      busy=true;
+      set(C.els,'transform .12s ease-in,opacity .12s','translateX('+(-off)+'px)','0');
+      setTimeout(()=>{
+        try{ o.go(dir); }catch(err){ clear(C.els); busy=false; throw err; }
+        const n=o.els(); clear(C.els);
+        n.forEach(el=>{ el.style.transition='none'; el.style.transform='translateX('+off+'px)'; el.style.opacity='0'; });
+        void (n[0]&&n[0].offsetWidth);
+        set(n,'transform .2s cubic-bezier(.2,.9,.3,1),opacity .2s','','');
+        setTimeout(()=>{ clear(n); busy=false; },230);
+      },120);
+    }
+    document.addEventListener('touchend',e=>end(e,false),{passive:true});
+    document.addEventListener('touchcancel',e=>end(e,true),{passive:true});
+  }
+  return {bind};
+})();
+
 function makeQuiz(cfg){
   const G=cfg.G,SFX=cfg.sfx||'',VIEW_ID=cfg.view,HTMLX=!!cfg.html,EXAM_MIN=cfg.minutes||60;
   const $=id=>document.getElementById(id+SFX);
@@ -3949,17 +3996,12 @@ function makeQuiz(cfg){
 
   function initTouch(){
     const card=$('quiz-learn-inner');if(!card)return;
-    let sx=0,sy=0;
-    let skipIt=false;
-    card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;skipIt=sx<40||!!(e.target.closest&&e.target.closest('textarea,input,.tbl-wrap'));},{passive:true});
-    card.addEventListener('touchend',e=>{
-      if(_mode!=='learn'||!curQ()||skipIt)return;
-      if(window.getSelection&&String(window.getSelection()).length)return;
-      const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
-      if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx)*0.75)return;
-      // links: nächste Frage (unbeantwortet = überspringen), rechts: zurück
-      if(dx<0){if(_answered)self.next();else self.skip();}else{if(_cur>0)self.back();}
-    },{passive:true});
+    // links: nächste Frage (unbeantwortet = überspringen), rechts: zurück; der Inhalt folgt dem Finger
+    SWFX.bind({
+      pick(e){ if(_mode!=='learn'||!curQ()||!card.contains(e.target)||card.classList.contains('hidden')) return null; return {els:[card],next:true,prev:_cur>0}; },
+      els:()=>[card],
+      go(dir){ if(dir>0){ if(_answered)self.next(); else self.skip(); } else self.back(); }
+    });
   }
 
   function showSummary(){
@@ -7418,21 +7460,16 @@ const VIEWS=(function(){
 /* Klausurfragen (FeuAK) und Übungsklausur: nach links wischen = nächste Frage, nach rechts = vorherige */
 (function(){
   const HOSTS=[['kf-content','kf-ta',()=>KF_QUIZ],['uk-content','uk-ta',()=>UEBUNGSKLAUSUR]];
-  let x0=0,y0=0,t0=0,h=null;
-  document.addEventListener('touchstart',e=>{
-    h=null; if(e.touches.length!==1||e.touches[0].clientX<40) return;
-    const t=e.target; if(!t.closest||t.closest('textarea,input,.tbl-wrap,button')) return;
-    for(const H of HOSTS){ const c=document.getElementById(H[0]); if(c&&c.contains(t)&&document.getElementById(H[1])&&!(typeof OVL!=='undefined'&&OVL.any())){ h=H; break; } }
-    if(h){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); }
-  },{passive:true});
-  document.addEventListener('touchend',e=>{
-    if(!h) return; const H=h; h=null;
-    const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0;
-    if(Date.now()-t0>700||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6) return;
-    if(window.getSelection&&String(window.getSelection()).length) return;
-    const Q=H[2](); if(!Q||!document.getElementById(H[1])) return;
-    if(dx<0) Q.nextQ(); else Q.prevQ();
-  },{passive:true});
+  let h=null;
+  SWFX.bind({
+    pick(e){
+      h=null; const t=e.target; if(t.closest&&t.closest('button')) return null;
+      for(const H of HOSTS){ const c=document.getElementById(H[0]); if(c&&c.contains(t)&&document.getElementById(H[1])){ h=H; return {els:[c],next:true,prev:true}; } }
+      return null;
+    },
+    els:()=>h?[document.getElementById(h[0])]:[],
+    go(dir){ const Q=h&&h[2](); if(!Q||!document.getElementById(h[1])) return; if(dir>0) Q.nextQ(); else Q.prevQ(); }
+  });
 })();
 
 window.RAIL=RAIL;
