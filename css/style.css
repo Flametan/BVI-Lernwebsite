@@ -5307,7 +5307,9 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 /* Handy: Leiste fest am unteren Rand über der Tab-Leiste (wie im Kapitelfenster der Lernseiten), immer erreichbar */
 @media(max-width:700px){
   #v-ls.ls-reading .ls-pg{position:fixed;left:0;right:0;bottom:var(--ls-tb,calc(var(--m-tabbar-h) + env(safe-area-inset-bottom,0px)));margin:0;border:0;border-top:1px solid var(--m-line);border-radius:0;padding:10px 12px;z-index:var(--z-lift);}
-  #v-ls.ls-reading .pc{padding-bottom:calc(var(--m-tabbar-h) + 90px);}
+  /* Platz unten nur für die feste Leiste (ca. 90 px); die Tab-Leiste liegt darunter */
+  #v-ls.ls-reading{padding-bottom:0;}
+  #v-ls.ls-reading .pc{padding-bottom:calc(var(--ls-tb,calc(var(--m-tabbar-h) + env(safe-area-inset-bottom,0px))) + 70px);}
   .ls-hint{display:none;}
 }
 .ls-hint{text-align:center;font-size:.76rem;color:var(--m-muted);margin:12px 0 0;}
