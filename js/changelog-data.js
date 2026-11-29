@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.4',ts:'2026-11-29T10:00',items:[
+      'Lernskript: Der Spickzettel ist auf die Kernaussagen gekürzt (von rund 7.600 auf rund 4.500 Wörter). Alle Themen der vier Eingrenzungen (IBK, Recht VAk Berlin, FeuAK Modul 3.3, VB IdF NRW) bleiben abgedeckt. Die Checkliste in Kapitel 2 ist entfallen, weil sie nur wiederholt hat, und die Stabsarbeit ist am stärksten gekürzt.',
+    ]},
     {v:'3.3.3',ts:'2026-11-28T10:00',items:[
       'Prüfung: Neuer Reiter „Lernskript“ mit dem Lernskript (5 Kapitel, 17 Schemata) und dem Spickzettel zum Lesen am Handy. Mit Suche, „Weiterlesen“, Springen-Blatt und Lesefortschritt.',
       'Lernskript: Zwischen den Abschnitten lässt sich nach links und rechts wischen (am PC mit den Pfeiltasten); die Leiste „Vorheriger/Nächster Abschnitt“ sieht aus wie auf den Lernseiten. Die Schemata sind im dunklen Design abgedunkelt, auch in der Zoomansicht.',
