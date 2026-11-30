@@ -3,7 +3,7 @@
    NAV.go(id, label) · NAV.back() · NAV.home() · NAV.jumpTo(idx)
 ====================================================================== */
 /* ── Nachladen selten gebrauchter Teile (Szenarien, Fallbearbeitung, Update-Verlauf): ein Skript pro Datei, nur einmal ── */
-/* Lernskript und Spickzettel (Prüfung → Lernskript): Skript und Inhalt werden beim ersten Öffnen nachgeladen */
+/* Lernskript (Prüfung → Lernskript): Skript und Inhalt werden beim ersten Öffnen nachgeladen */
 function lsLoad(){ return typeof LS!=='undefined'?Promise.resolve():LAZY.script('js/lernskript-data.js').then(()=>LAZY.script('js/lernskript.js')); }
 const LAZY=(function(){
   const P={};

@@ -1,17 +1,17 @@
 /* ======================================================================
-   LERNSKRIPT – Lernskript (Fließtext, Tabellen, Schemata) und Spickzettel zum Lesen am Handy
-   Inhalt: js/lernskript-data.js (window.LSK_DATA = {ch:[Kapitel], sp:[Kapitel]}), Bilder in img/lernskript/
-   Route in der Navigation (NAV.top().r): {k:'c'|'r', d:'ch'|'sp', c:Kapitelindex, i:Abschnittsindex}
+   LERNSKRIPT – Lernskript (Fließtext, Tabellen, Schemata) zum Lesen am Handy
+   Inhalt: js/lernskript-data.js (window.LSK_DATA = {ch:[Kapitel]}), Bilder in img/lernskript/
+   Route in der Navigation (NAV.top().r): {k:'c'|'r', d:'ch', c:Kapitelindex, i:Abschnittsindex}
    Wird beim ersten Öffnen nachgeladen (siehe lsLoad in app.js).
 ====================================================================== */
 const LS=(function(){
-  const KR='bvi_ls_read', KL='bvi_ls_last', KD='bvi_ls_doc';
+  const KR='bvi_ls_read', KL='bvi_ls_last';
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const data=()=>window.LSK_DATA||{ch:[],sp:[]};
+  const data=()=>window.LSK_DATA||{ch:[]};
   const jget=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } };
   const jset=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
-  const DOC={ch:{n:'Lernskript',eb:'Lernskript'},sp:{n:'Spickzettel',eb:'Spickzettel'}};
-  const curDoc=()=>jget(KD,'ch')==='sp'?'sp':'ch';
+  const DOC={ch:{n:'Lernskript',eb:'Lernskript'}};
+  const curDoc=()=>'ch';
   const secKey=(d,c,i)=>{ const s=data()[d][c]?.secs[i]; return s?d+c+'.'+s.no:''; };
   const isRead=(d,c,i)=>!!jget(KR,{})[secKey(d,c,i)];
   function markRead(d,c,i){ const k=secKey(d,c,i); if(!k) return; const r=jget(KR,{}); if(!r[k]){ r[k]=1; jset(KR,r); } }
@@ -28,9 +28,8 @@ const LS=(function(){
   }
   function homeHtml(){
     const d=curDoc(), l=lastPos();
-    const docs=`<div class="ls-docs" role="tablist" aria-label="Dokument">${['ch','sp'].map(k=>`<button type="button" role="tab" class="${d===k?'on':''}" aria-selected="${d===k}" onclick="LS.doc('${k}')">${DOC[k].n}</button>`).join('')}</div>`;
     const cont=l&&l.d===d?`<button type="button" class="ls-cont" onclick="LS.go('r','${l.d}',${l.c},${l.i})"><span class="ls-ct">Weiterlesen</span><b>${esc(data()[l.d][l.c].secs[l.i].t)}</b><span>${esc(chLabel(l.d,l.c))}</span></button>`:'';
-    return `${docs}<label class="ls-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" placeholder="${d==='ch'?'Im Lernskript suchen':'Im Spickzettel suchen'}" aria-label="Suchen" oninput="LS.find(this.value)"></label><div class="ls-res" hidden></div><div class="ls-main">${cont}<div class="ls-list">${chapterCards(d)}</div></div>`;
+    return `<label class="ls-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" enterkeyhint="search" autocomplete="off" placeholder="Im Lernskript suchen" aria-label="Suchen" oninput="LS.find(this.value)"></label><div class="ls-res" hidden></div><div class="ls-main">${cont}<div class="ls-list">${chapterCards(d)}</div></div>`;
   }
   function home(el){
     if(!el) return;
@@ -39,7 +38,6 @@ const LS=(function(){
   function refreshHome(){
     document.querySelectorAll('.ls-home').forEach(h=>{ h.innerHTML=homeHtml(); });
   }
-  function doc(k){ jset(KD,k==='sp'?'sp':'ch'); refreshHome(); }
 
   /* ── Suche ── */
   let _idx={};
@@ -87,7 +85,7 @@ const LS=(function(){
     closeSheet(); if(_io){ _io.disconnect(); _io=null; }
     const v=$('v-ls'), body=$('ls-body'); if(!v||!body) return;
     const top=NAV.top&&NAV.top(), r=top&&top.r;
-    if(!r||!data()[r.d]?.[r.c]){ v.classList.remove('ls-reading'); hero('Prüfung','Lernskript','Lernskript und Spickzettel zum Lesen am Handy.'); body.innerHTML=`<div class="ls-home">${homeHtml()}</div>`; return; }
+    if(!r||!data()[r.d]?.[r.c]){ v.classList.remove('ls-reading'); hero('Prüfung','Lernskript','Das Lernskript zum Lesen am Handy.'); body.innerHTML=`<div class="ls-home">${homeHtml()}</div>`; return; }
     const D=data()[r.d], ch=D[r.c];
     if(r.k==='c'){
       v.classList.remove('ls-reading');
@@ -157,5 +155,5 @@ const LS=(function(){
   function closeSheet(){ document.removeEventListener('keydown',_esc); $('ls-sheet')?.remove(); }
   function jumpTo(c,i){ const r=NAV.top().r; closeSheet(); swap('r',r.d,c,i); }
 
-  return { home, render, go, doc, find, step, sheet, closeSheet, jumpTo, refresh:refreshHome };
+  return { home, render, go, find, step, sheet, closeSheet, jumpTo, refresh:refreshHome };
 })();

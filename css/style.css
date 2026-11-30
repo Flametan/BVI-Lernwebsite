@@ -5249,7 +5249,7 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 :is(button,[role=button],a[href],.m-row,.glass-tile,.topic-card,.m-tab,.m-ri):active{transition-duration:0s!important;}
 html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 
-/* Lernskript und Spickzettel (Prüfung → Lernskript, Ansicht v-ls) */
+/* Lernskript (Prüfung → Lernskript, Ansicht v-ls) */
 .ls-home{display:flex;flex-direction:column;gap:12px;}
 .ls-docs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--m-raised);border-radius:14px;padding:4px;}
 .ls-docs button{border:0;background:none;color:var(--m-muted);font:inherit;font-weight:700;min-height:38px;border-radius:11px;cursor:pointer;}
