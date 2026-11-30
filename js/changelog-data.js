@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.5',ts:'2026-11-30T10:00',items:[
+      'Prüfung: Der Spickzettel ist aus dem Reiter „Lernskript“ entfernt. Es bleibt das Lernskript mit seinen fünf Kapiteln, der Suche und den Schemata.',
+    ]},
     {v:'3.3.4',ts:'2026-11-29T10:00',items:[
       'Lernskript: Der Spickzettel ist auf die Kernaussagen gekürzt (von rund 7.600 auf rund 4.500 Wörter). Alle Themen der vier Eingrenzungen (IBK, Recht VAk Berlin, FeuAK Modul 3.3, VB IdF NRW) bleiben abgedeckt. Die Checkliste in Kapitel 2 ist entfallen, weil sie nur wiederholt hat, und die Stabsarbeit ist am stärksten gekürzt.',
       'Lernkarten Laufbahn (IBK): Sechs Karten sind entfallen, die ohne die Szene nicht beantwortbar sind: Aufbau und Zeitplan der Klausur sowie welche Ich-Zustände die Personen der beiden Szenen zeigen.',
