@@ -1,5 +1,9 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.6',ts:'2026-12-01T10:00',items:[
+      'Recht VAk: Musterlösung zu den drei Teilen der Eingrenzung (Verwaltungsakt und Rechtsschutz, Einsatzbefugnisse, Dienstrecht) mit geprüften Paragrafen, in Stichpunkten und als Fließtext zum Auswendiglernen. Zu finden in der Klausurbesprechung Recht und im Lernskript, Kapitel 2 (Abschnitte 2.2 bis 2.5 ersetzt).',
+      'Korrektur: Die Inanspruchnahme steht in § 43 BHKG, § 45 BHKG regelt die Entschädigung. Betreten: § 44 BHKG.',
+    ]},
     {v:'3.3.5',ts:'2026-11-30T10:00',items:[
       'Prüfung: Der Spickzettel ist aus dem Reiter „Lernskript“ entfernt. Es bleibt das Lernskript mit seinen fünf Kapiteln, der Suche und den Schemata.',
     ]},
