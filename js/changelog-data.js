@@ -2,6 +2,7 @@
 const CHANGELOG_ENTRIES=[
     {v:'3.3.7',ts:'2026-12-02T10:00',items:[
       'Lernskript, Kapitel 4: Neuer Abschnitt 4.11 „Probleme und Lösungen je Prüfpunkt“. Zu den sieben Punkten des Prüfrasters sowie Abweichungen und Sonderbauten stehen 27 typische Konzeptfehler mit Bewertung nach Schutzziel, Lösungsvorschlag und Quellenangabe, dazu ein Schreibmuster für die Klausur.',
+      'Lernskript: Am Ende jedes Kapitels steht ein neuer Abschnitt „Antworten als Fließtext“ (1.10, 2.6, 3.4, 4.12, 5.6) mit Musterantworten, die in der Klausur geschrieben werden könnten. Zeitrahmen: IBK 240 Minuten, VAk plus FeuAK ein Block, VB plus Stabsarbeit ein Block (je Fach etwa 120 Minuten, Aufteilung angenommen, Schreibtempo etwa 13 Wörter je Minute geschätzt). Die Stabsarbeit stützt sich auf Altklausuren, nicht auf eine Eingrenzung.',
     ]},
     {v:'3.3.6',ts:'2026-12-01T10:00',items:[
       'Recht VAk: Musterlösung zu den drei Teilen der Eingrenzung (Verwaltungsakt und Rechtsschutz, Einsatzbefugnisse, Dienstrecht) mit geprüften Paragrafen, in Stichpunkten und als Fließtext zum Auswendiglernen. Zu finden in der Klausurbesprechung Recht und im Lernskript, Kapitel 2 (Abschnitte 2.2 bis 2.5 ersetzt).',
