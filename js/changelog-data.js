@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.7',ts:'2026-12-02T10:00',items:[
+      'Lernskript, Kapitel 4: Neuer Abschnitt 4.11 „Probleme und Lösungen je Prüfpunkt“. Zu den sieben Punkten des Prüfrasters sowie Abweichungen und Sonderbauten stehen 27 typische Konzeptfehler mit Bewertung nach Schutzziel, Lösungsvorschlag und Quellenangabe, dazu ein Schreibmuster für die Klausur.',
+    ]},
     {v:'3.3.6',ts:'2026-12-01T10:00',items:[
       'Recht VAk: Musterlösung zu den drei Teilen der Eingrenzung (Verwaltungsakt und Rechtsschutz, Einsatzbefugnisse, Dienstrecht) mit geprüften Paragrafen, in Stichpunkten und als Fließtext zum Auswendiglernen. Zu finden in der Klausurbesprechung Recht und im Lernskript, Kapitel 2 (Abschnitte 2.2 bis 2.5 ersetzt).',
       'FeuAK Hamburg: Die Seite „Klausurhinweise Modul 3.3“ heißt jetzt „Eingrenzungen & Antworten“ und enthält zusätzlich Antworten als Fließtext zu allen Themen aus Teil 1 und Teil 2. Das Lernskript (Kapitel 3) bleibt unverändert.',
