@@ -1,4 +1,4 @@
-const APP_VERSION = '3.3.7'; // keep in sync with js/version.js
+const APP_VERSION = '3.3.8'; // keep in sync with js/version.js
 const CACHE = 'bvi-v' + APP_VERSION;
 // Kern: wird beim Installieren zwingend geladen (ohne ihn startet die App nicht)
 const CORE = [
