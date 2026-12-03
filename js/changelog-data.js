@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.8',ts:'2026-12-03T10:00',items:[
+      'Lernskript neu aufgebaut: Es besteht jetzt aus den Antworten als Fließtext, gegliedert nach Klausuren (IBK mit zwei Beispielszenen, VAk, FeuAK, Vorbeugender Brandschutz, Stabsarbeit). Jedes Kapitel beginnt mit einem Zeitplan für die vier Stunden Bearbeitungszeit (Blöcke: IBK, VAk plus FeuAK, VB plus Stabsarbeit; Aufteilung angenommen, Schreibtempo etwa 13 Wörter je Minute geschätzt). Die Problemtabellen zum Vorbeugenden Brandschutz stehen bei den einzelnen Prüfpunkten. Die bisherigen Wissensabschnitte und Abbildungen sind entfallen.',
+    ]},
     {v:'3.3.7',ts:'2026-12-02T10:00',items:[
       'Lernskript, Kapitel 4: Neuer Abschnitt 4.11 „Probleme und Lösungen je Prüfpunkt“. Zu den sieben Punkten des Prüfrasters sowie Abweichungen und Sonderbauten stehen 27 typische Konzeptfehler mit Bewertung nach Schutzziel, Lösungsvorschlag und Quellenangabe, dazu ein Schreibmuster für die Klausur.',
       'Lernskript: Am Ende jedes Kapitels steht ein neuer Abschnitt „Antworten als Fließtext“ (1.10, 2.6, 3.4, 4.12, 5.6) mit Musterantworten, die in der Klausur geschrieben werden könnten. Zeitrahmen: IBK 240 Minuten, VAk plus FeuAK ein Block, VB plus Stabsarbeit ein Block (je Fach etwa 120 Minuten, Aufteilung angenommen, Schreibtempo etwa 13 Wörter je Minute geschätzt). Die Stabsarbeit stützt sich auf Altklausuren, nicht auf eine Eingrenzung.',
