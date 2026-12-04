@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.9',ts:'2026-12-04T10:00',items:[
+      'Korrektur IdF-Quiz, notwendige Flure: Die Türen zwischen den Rauchabschnitten sind rauchdicht und selbstschließend (nicht „dicht- und selbstschließend“) und nicht abschließbar. Danke für den Hinweis.',
+    ]},
     {v:'3.3.8',ts:'2026-12-03T10:00',items:[
       'Lernskript neu aufgebaut: Es besteht jetzt aus den Antworten als Fließtext, gegliedert nach Klausuren (IBK mit zwei Beispielszenen, VAk, FeuAK, Vorbeugender Brandschutz, Stabsarbeit). Jedes Kapitel beginnt mit einem Zeitplan für die vier Stunden Bearbeitungszeit (Blöcke: IBK, VAk plus FeuAK, VB plus Stabsarbeit; Aufteilung angenommen, Schreibtempo etwa 13 Wörter je Minute geschätzt). Die Problemtabellen zum Vorbeugenden Brandschutz stehen bei den einzelnen Prüfpunkten. Die bisherigen Wissensabschnitte und Abbildungen sind entfallen.',
     ]},
