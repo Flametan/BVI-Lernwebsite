@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.10',ts:'2026-12-05T10:00',items:[
+      'Aufräumen: Nicht mehr genutzte Bilder des alten Lernskripts wurden entfernt. Die App lädt dadurch weniger Daten.'
+    ]},
     {v:'3.3.9',ts:'2026-12-04T10:00',items:[
       'Korrektur IdF-Quiz, notwendige Flure: Die Türen zwischen den Rauchabschnitten sind rauchdicht und selbstschließend (nicht „dicht- und selbstschließend“) und nicht abschließbar. Danke für den Hinweis.',
     ]},
