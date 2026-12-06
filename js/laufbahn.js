@@ -133,7 +133,14 @@ const LB=(function(){
     const open=btn.getAttribute('aria-expanded')==='true';
     document.querySelectorAll('#lb-hub .lb-fh').forEach(b=>{ b.setAttribute('aria-expanded','false'); if(b.nextElementSibling) b.nextElementSibling.hidden=true; });
     try{ if(open) sessionStorage.removeItem(FK); else sessionStorage.setItem(FK,btn.dataset.f); }catch(e){}
-    if(!open){ btn.setAttribute('aria-expanded','true'); if(btn.nextElementSibling) btn.nextElementSibling.hidden=false; }
+    if(!open){ btn.setAttribute('aria-expanded','true'); if(btn.nextElementSibling){ btn.nextElementSibling.hidden=false; mcMount(btn.nextElementSibling); } }
+  }
+  // Multiple-Choice-Test steht direkt unter dem Abschnitt und wird erst beim Aufklappen geladen
+  function mcMount(body){
+    const host=body.querySelector('.lb-mcin'); if(!host) return;
+    const k=host.dataset.mc, go=()=>LBMC.init(k);
+    if(typeof LBMC!=='undefined') go();
+    else LAZY.script('js/lb-mc.js').then(go).catch(()=>TOAST.show('Der Test konnte nicht geladen werden. Bitte Verbindung prüfen.',{type:'info'}));
   }
   function render(){
     const g=$('lb-gate'), h=$('lb-hub'); if(!g||!h) return;
@@ -496,8 +503,6 @@ const LB=(function(){
       if(id==='v-lb-feuak-sim'&&typeof EX!=='undefined') EX.init();
       if(id==='v-lb-vak-schema'&&typeof SCH!=='undefined') SCH.init();
       if(id==='v-lb-ibk-labor'&&typeof LAB!=='undefined') LAB.init();
-      const mc={'v-lb-ibk-mc':'ibk','v-lb-feuak-mc':'rm','v-lb-vb-mc':'kl2'}[id];
-      if(mc){ const go=()=>LBMC.init(mc); if(typeof LBMC!=='undefined') go(); else LAZY.script('js/lb-mc.js').then(go).catch(()=>TOAST.show('Der Test konnte nicht geladen werden. Bitte Verbindung prüfen.',{type:'info'})); }
     },
     // Laufbahn gibt es nur im Master-Jahrgang; ohne Passwort geht es zur Sperrseite
     guard(id){ if(!/^v-lb-/.test(id)) return id; if(typeof JG!=='undefined'&&!JG.isMaster()) return 'v-pruefung'; return /^v-lb-(ibk|vb|vak|feuak)/.test(id)&&!ok()?'v-lb-start':id; },

@@ -15,6 +15,7 @@ const CORE = [
   './js/jg.js',
   './js/faq.js',
   './js/jg-ui.js',
+  './js/kontakt.js',
   './js/app.js',
   './js/idf-data.js',
   './js/brainyoo-data.js',

@@ -1122,7 +1122,7 @@ const SEARCH = (function(){
     'v-idf-altklausur':'IdF · Altklausur-Quiz',
     'v-laufbahn-2023':'Laufbahnprüfung · Klausuren Dez 2023',
     'v-laufbahn-2026':'Laufbahnprüfung · Klausuren Juni 2026',
-    'v-lb-start':'Laufbahnprüfung · Dezember','v-lb-ibk-eingr':'Laufbahn · Eingrenzung IBK','v-lb-vak-eingr':'Laufbahn · Besprechung Recht VAk','v-lb-feuak-eingr':'Laufbahn · Eingrenzungen & Antworten FeuAK 3.3','v-lb-vb-eingr':'Laufbahn · Eingrenzung VB IdF NRW','v-lb-ibk1':'Laufbahn · IBK Klausur 1','v-lb-ibk2':'Laufbahn · IBK Klausur 2','v-lb-vb':'Laufbahn · VB Klausur IdF NRW','v-lb-ibk-sim':'Laufbahn · IBK Prüfungssimulation','v-lb-ibk-labor':'Laufbahn · IBK-Labor','v-lb-feuak-sim':'Laufbahn · FeuAK-Simulation','v-lb-ibk-mc':'Laufbahn · IBK Multiple-Choice','v-lb-feuak-mc':'Laufbahn · Recht und Management Multiple-Choice','v-lb-vb-mc':'Laufbahn · Klausur 2 Multiple-Choice','v-lb-vak-schema':'Laufbahn · VAk Prüfschema','v-lb-vak':'Laufbahn · VAk Eingrenzung Recht','v-lb-vak-alt':'Laufbahn · VAk Altklausur','v-lb-feuak':'Laufbahn · FeuAK Eingrenzung Modul 3.3','v-lb-feuak-alt':'Laufbahn · FeuAK Altklausur',
+    'v-lb-start':'Laufbahnprüfung · Dezember','v-lb-ibk-eingr':'Laufbahn · Eingrenzung IBK','v-lb-vak-eingr':'Laufbahn · Besprechung Recht VAk','v-lb-feuak-eingr':'Laufbahn · Eingrenzungen & Antworten FeuAK 3.3','v-lb-vb-eingr':'Laufbahn · Eingrenzung VB IdF NRW','v-lb-ibk1':'Laufbahn · IBK Klausur 1','v-lb-ibk2':'Laufbahn · IBK Klausur 2','v-lb-vb':'Laufbahn · VB Klausur IdF NRW','v-lb-ibk-sim':'Laufbahn · IBK Prüfungssimulation','v-lb-ibk-labor':'Laufbahn · IBK-Labor','v-lb-feuak-sim':'Laufbahn · FeuAK-Simulation','v-lb-vak-schema':'Laufbahn · VAk Prüfschema','v-lb-vak':'Laufbahn · VAk Eingrenzung Recht','v-lb-vak-alt':'Laufbahn · VAk Altklausur','v-lb-feuak':'Laufbahn · FeuAK Eingrenzung Modul 3.3','v-lb-feuak-alt':'Laufbahn · FeuAK Altklausur',
     'v-idf-presse':'IdF · Presse- & Öffentlichkeitsarbeit',
     'v-ibk-fuehren-gruppen':'IBK · Führen von Gruppen',
     'v-ibk-fuehrung':'IBK · Führung und Führungsaufgaben',
@@ -6928,7 +6928,7 @@ const SHELL=(function(){
       const kon=v.querySelector('.lb-ktab.on'); if(kon) ctxT.unshift('Konzept: '+kon.textContent.trim());
       if(ctxT.length) extra=(extra?extra+'\n':'')+'Geöffnet: '+ctxT.join(' | ');
       const body='Seite: '+title+(eb?' ('+eb+')':'')+'\nLink: '+location.origin+location.pathname+'?id='+v.id+'\nApp-Version: '+APP_VERSION_ANZEIGE+' ('+APP_VERSION+')'+'\n'+(extra?'\n'+extra+'\n':'')+'\nWas ist falsch oder unklar?\n';
-      const mail='mailto:fabian.flemig@gmx.de?subject='+encodeURIComponent('B VI – Fehler: '+title)+'&body='+encodeURIComponent(body);
+      const mail='mailto:'+(window.BVI_KONTAKT||'')+'?subject='+encodeURIComponent('B VI – Fehler: '+title)+'&body='+encodeURIComponent(body);
       const gh='https://github.com/Flametan/BVI-Lernwebsite/issues/new?labels=fehler&title='+encodeURIComponent('Fehler: '+title)+'&body='+encodeURIComponent(body);
       if(!window.__noMail) REPORT.open(mail,gh);
       return mail;
