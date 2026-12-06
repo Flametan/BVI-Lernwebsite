@@ -4794,9 +4794,6 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 .lb-fh:focus-visible{outline:2px solid var(--m-accent);outline-offset:-2px;}
 .lb-fb{padding:0 .6rem .5rem;border-top:1px solid var(--m-line,rgba(128,128,128,.25));}
 .lb-fb:not([hidden]){animation:lxfd .3s ease both;}
-.lb-mcin{padding:1rem .2rem .4rem;}
-.lb-mch{font-size:1.05rem;margin:0 0 .25rem;}
-.lb-mcl{margin:0 0 .8rem;color:var(--m-muted,inherit);font-size:.9rem;}
 .lb-fb .topic-card{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center;margin:0;padding:.75rem .35rem;background:transparent;border:0;border-bottom:1px solid var(--m-line,rgba(128,128,128,.2));border-radius:0;box-shadow:none;}
 .lb-fb .topic-card:last-child{border-bottom:0;}
 .lb-fb .topic-card .tc-icon{grid-row:1 / span 2;width:26px;height:26px;margin:0;}

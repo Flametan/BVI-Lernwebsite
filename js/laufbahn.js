@@ -133,14 +133,7 @@ const LB=(function(){
     const open=btn.getAttribute('aria-expanded')==='true';
     document.querySelectorAll('#lb-hub .lb-fh').forEach(b=>{ b.setAttribute('aria-expanded','false'); if(b.nextElementSibling) b.nextElementSibling.hidden=true; });
     try{ if(open) sessionStorage.removeItem(FK); else sessionStorage.setItem(FK,btn.dataset.f); }catch(e){}
-    if(!open){ btn.setAttribute('aria-expanded','true'); if(btn.nextElementSibling){ btn.nextElementSibling.hidden=false; mcMount(btn.nextElementSibling); } }
-  }
-  // Multiple-Choice-Test steht direkt unter dem Abschnitt und wird erst beim Aufklappen geladen
-  function mcMount(body){
-    const host=body.querySelector('.lb-mcin'); if(!host) return;
-    const k=host.dataset.mc, go=()=>LBMC.init(k);
-    if(typeof LBMC!=='undefined') go();
-    else LAZY.script('js/lb-mc.js').then(go).catch(()=>TOAST.show('Der Test konnte nicht geladen werden. Bitte Verbindung prüfen.',{type:'info'}));
+    if(!open){ btn.setAttribute('aria-expanded','true'); if(btn.nextElementSibling) btn.nextElementSibling.hidden=false; }
   }
   function render(){
     const g=$('lb-gate'), h=$('lb-hub'); if(!g||!h) return;
