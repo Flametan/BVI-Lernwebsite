@@ -496,6 +496,8 @@ const LB=(function(){
       if(id==='v-lb-feuak-sim'&&typeof EX!=='undefined') EX.init();
       if(id==='v-lb-vak-schema'&&typeof SCH!=='undefined') SCH.init();
       if(id==='v-lb-ibk-labor'&&typeof LAB!=='undefined') LAB.init();
+      const mc={'v-lb-ibk-mc':'ibk','v-lb-feuak-mc':'rm','v-lb-vb-mc':'kl2'}[id];
+      if(mc){ const go=()=>LBMC.init(mc); if(typeof LBMC!=='undefined') go(); else LAZY.script('js/lb-mc.js').then(go).catch(()=>TOAST.show('Der Test konnte nicht geladen werden. Bitte Verbindung prüfen.',{type:'info'})); }
     },
     // Laufbahn gibt es nur im Master-Jahrgang; ohne Passwort geht es zur Sperrseite
     guard(id){ if(!/^v-lb-/.test(id)) return id; if(typeof JG!=='undefined'&&!JG.isMaster()) return 'v-pruefung'; return /^v-lb-(ibk|vb|vak|feuak)/.test(id)&&!ok()?'v-lb-start':id; },

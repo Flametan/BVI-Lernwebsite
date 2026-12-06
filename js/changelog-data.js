@@ -1,6 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
     {v:'3.3.11',ts:'2026-12-06T10:00',items:[
+      'Laufbahnprüfung, Lernkarten: Die Karten zu IBK, VAk, FeuAK, VB und Stabsarbeit wurden ersetzt. Die neuen Karten (insgesamt 306) greifen die Stichpunkte der Eingrenzungen und Klausurbesprechungen auf. Die Altklausur-Karten sind entfallen.',
+      'Laufbahnprüfung: Drei neue Multiple-Choice-Tests zu den Stichpunkten: Personalführung (IBK), Recht und Management (VAk und FeuAK) und Klausur 2 (Vorbeugender Brandschutz und Stabsarbeit). Je Frage vier Antworten, Auswertung nach jeder Frage, falsche Fragen lassen sich wiederholen. Die Tests sind ein Wissenstraining und ersetzen nicht das Üben der Klausuraufgaben.',
       'Eingrenzungen und Antworten Modul 3.3 sowie Klausurbesprechung Recht 11.11.2026: Zu jeder Frage stehen jetzt die nötigsten Begriffe als Stichpunkte, bei Modul 3.3 ausführlich genug, um allein damit zu lernen (vor dem Fließtext), bei der Klausurbesprechung als Zeile „Stichworte“ unter der Frage.',
       'Korrektur IBK-Labor am PC: Die Grafiken waren auf großen Bildschirmen übergroß, sodass die Auswertung der Übung unterhalb des sichtbaren Bereichs lag und sich die Übung nicht abschließen ließ. Die Grafiken sind jetzt begrenzt, und die Auswertung rollt automatisch ins Bild. Danke für den Hinweis.'
     ]},

@@ -1,0 +1,265 @@
+/* Laufbahn: Multiple-Choice-Tests zu den Stichpunkten.
+   Eintrag: [Teil, Frage, richtige Antwort, falsch 1, falsch 2, falsch 3]. Die Reihenfolge der Antworten wird beim Anzeigen gemischt. */
+const LBMC=(function(){
+  const SETS={
+    ibk:{
+      title:'Personalführung (IBK)',
+      lead:'Abfrage der Stichpunkte zur Laufbahnklausur 1, Personalführung: Transaktionsanalyse, Konflikt, Kommunikation, Gesprächsführung, Motivation und Gesundheit.',
+      key:'ibk',
+      q:[
+        ['Klausur','Wie viele Minuten und Punkte hat die IBK-Klausur?','240 Minuten, 100 Punkte','120 Minuten, 60 Punkte','180 Minuten, 80 Punkte','300 Minuten, 120 Punkte'],
+        ['Klausur','Wie viele Hauptakteure hat die Szene in der IBK-Klausur mindestens?','Drei','Zwei','Vier','Fünf'],
+        ['Klausur','Wie sind die Punkte in der IBK-Klausur gewichtet?','30 Prozent Transaktionsanalyse, 70 Prozent sonstige Aufgaben','50 Prozent Transaktionsanalyse, 50 Prozent sonstige Aufgaben','10 Prozent Transaktionsanalyse, 90 Prozent sonstige Aufgaben','70 Prozent Transaktionsanalyse, 30 Prozent sonstige Aufgaben'],
+        ['Klausur','Welches Thema der Transaktionsanalyse ist in der IBK-Klausur ausdrücklich nicht gefragt?','Lebensskripte','Strokes','Antreiber','Drama-Dreieck'],
+        ['Transaktionsanalyse','Eine Person sagt mit erhobenem Zeigefinger: „Du musst immer pünktlich sein.“ Welcher Ich-Zustand spricht?','Kritisches Eltern-Ich','Fürsorgliches Eltern-Ich','Erwachsenen-Ich','Natürliches Kindheits-Ich'],
+        ['Transaktionsanalyse','Welcher Ich-Zustand passt zu „Lass mich das machen“ mit weicher Stimme?','Fürsorgliches Eltern-Ich','Kritisches Eltern-Ich','Angepasstes Kindheits-Ich','Erwachsenen-Ich'],
+        ['Transaktionsanalyse','Welcher Ich-Zustand arbeitet sachlich mit Fakten und Wahrscheinlichkeiten?','Erwachsenen-Ich','Kritisches Eltern-Ich','Natürliches Kindheits-Ich','Fürsorgliches Eltern-Ich'],
+        ['Transaktionsanalyse','Welcher Ich-Zustand zeigt sich als Fügsamkeit oder als Trotz?','Angepasstes Kindheits-Ich','Natürliches Kindheits-Ich','Kritisches Eltern-Ich','Erwachsenen-Ich'],
+        ['Transaktionsanalyse','Welcher Ich-Zustand zeigt sich in spontaner Begeisterung, Lachen und Neugier?','Natürliches Kindheits-Ich','Angepasstes Kindheits-Ich','Fürsorgliches Eltern-Ich','Erwachsenen-Ich'],
+        ['Transaktionsanalyse','Was kennzeichnet eine komplementäre Transaktion?','Reiz und Reaktion verlaufen parallel, das Gespräch läuft weiter','Die Antwort kommt aus einem anderen Ich-Zustand als dem angesprochenen','Es gibt eine sichtbare und eine verdeckte Ebene','Das Gespräch bricht sofort ab'],
+        ['Transaktionsanalyse','Was passiert bei einer überkreuzten Transaktion?','Die Kommunikation bricht ab, es folgen Streit oder Schweigen','Das Gespräch läuft ungestört parallel weiter','Beide Seiten senden verdeckt auf einer zweiten Ebene','Die Beziehung wird automatisch besser'],
+        ['Transaktionsanalyse','Wie viele Ich-Zustände sind bei einer angulären Transaktion beteiligt?','Drei','Zwei','Vier','Fünf'],
+        ['Transaktionsanalyse','Wie viele Ich-Zustände sind bei einer duplexen Transaktion beteiligt?','Vier','Zwei','Drei','Fünf'],
+        ['Transaktionsanalyse','Welche Ebene bestimmt bei einer verdeckten Transaktion das Ergebnis?','Die psychologische Ebene','Die soziale Ebene','Die sachliche Ebene','Die formale Ebene'],
+        ['Transaktionsanalyse','Welche Grundeinstellung ist das Ziel?','Ich bin okay, du bist okay','Ich bin okay, du bist nicht okay','Ich bin nicht okay, du bist okay','Ich bin nicht okay, du bist nicht okay'],
+        ['Transaktionsanalyse','Welche Rollen enthält das Drama-Dreieck?','Verfolger, Retter, Opfer','Täter, Zeuge, Richter','Verfolger, Beobachter, Vermittler','Opfer, Helfer, Schlichter'],
+        ['Transaktionsanalyse','Wie steigt man aus dem Drama-Dreieck aus?','Ins Erwachsenen-Ich wechseln, Verantwortung klären, Rollen benennen','Die Rolle des Retters dauerhaft übernehmen','Dem Verfolger nachgeben und das Gespräch beenden','Das Thema vermeiden und nicht mehr ansprechen'],
+        ['Transaktionsanalyse','Wie nennt man die Gegenhaltung zu den Antreibern?','Erlauber','Verstärker','Bremser','Schlichter'],
+        ['Transaktionsanalyse','Was sind Strokes?','Zuwendung und Anerkennung','Verdeckte Botschaften auf der psychologischen Ebene','Persönliche Lebensskripte','Antreiber aus der Kindheit'],
+        ['Transaktionsanalyse','Wie ist eine Ich-Botschaft aufgebaut?','Beobachtung, Wirkung, Wunsch','Vorwurf, Forderung, Frist','Lob, Kritik, Ziel','Ursache, Schuld, Konsequenz'],
+        ['Konflikt','Welche vier Konfliktarten unterscheidet die Konfliktanalyse?','Verteilungs-, Beziehungs-, Beurteilungs- und Bewertungskonflikt','Sach-, Ziel-, Rollen- und Wertekonflikt','Verteilungs-, Macht-, Rollen- und Zielkonflikt','Beziehungs-, Normen-, Ressourcen- und Methodenkonflikt'],
+        ['Konflikt','Worum geht es beim Verteilungskonflikt?','Um knappe Mittel wie Zeit, Kräfte oder Geld','Um verletztes Selbstwertgefühl und fehlenden Respekt','Um unterschiedliche Informationen über den richtigen Weg','Um verschiedene Werte und Normen'],
+        ['Konflikt','Worum geht es beim Beziehungskonflikt?','Um verletztes Selbstwertgefühl, Respekt und Zugehörigkeit','Um knappe Mittel wie Zeit, Kräfte oder Geld','Um unterschiedliche Informationen über den richtigen Weg','Um verschiedene Ziele und Normen'],
+        ['Konflikt','Worum geht es beim Beurteilungskonflikt?','Um Wege, oft wegen unterschiedlicher Informationen','Um die Verteilung von Mitteln','Um verletzten Respekt','Um grundlegende Werte'],
+        ['Konflikt','Worum geht es beim Bewertungskonflikt?','Um Ziele, Werte und Normen','Um knappe Mittel','Um Wege und Informationen','Um verletztes Zugehörigkeitsgefühl'],
+        ['Konflikt','Wie viele Eskalationsstufen unterscheidet Glasl?','Neun','Fünf','Sieben','Zwölf'],
+        ['Konflikt','Welcher Lösungsweg passt zu den Glasl-Stufen 1 bis 3?','Win-win durch Selbsthilfe','Machteingriff','Moderation durch Dritte','Gerichtliche Entscheidung'],
+        ['Konflikt','Ab welcher Glasl-Stufe wird ein Machteingriff nötig?','Ab Stufe 7','Ab Stufe 2','Ab Stufe 4','Ab Stufe 9 allein'],
+        ['Konflikt','Was deckt die Sachebene „Pünktlichkeit“ in der Szene zu?','Den Beziehungskonflikt','Den Verteilungskonflikt allein','Einen Rechtsstreit','Ein Organisationsproblem der Leitstelle'],
+        ['Kommunikation','Welche vier Seiten hat eine Nachricht nach Schulz von Thun?','Sachinhalt, Selbstoffenbarung, Beziehung, Appell','Sachinhalt, Gefühl, Beziehung, Ziel','Information, Selbstoffenbarung, Rolle, Auftrag','Inhalt, Ton, Haltung, Appell'],
+        ['Kommunikation','Was beschreibt die Interpunktion nach Watzlawick?','Jede Seite sieht ihr Verhalten als Reaktion auf das der anderen','Die Pausen zwischen den Redebeiträgen','Die Reihenfolge der Satzzeichen im Protokoll','Die Trennung von Inhalts- und Beziehungsaspekt'],
+        ['Kommunikation','Wie wirken Worte, Stimme und Körpersprache nach der 7-38-55-Regel bei widersprüchlichen Gefühlsbotschaften?','Worte 7, Stimme 38, Körpersprache 55 Prozent','Worte 55, Stimme 38, Körpersprache 7 Prozent','Worte 38, Stimme 55, Körpersprache 7 Prozent','Worte 7, Stimme 55, Körpersprache 38 Prozent'],
+        ['Kommunikation','Wie lautet das erste Axiom nach Watzlawick?','Man kann nicht nicht kommunizieren','Jede Botschaft hat vier Seiten','Kommunikation ist immer symmetrisch','Schweigen ist keine Kommunikation'],
+        ['Gespräch','Was ist beim Gesprächsort der typische Fehler?','Teeküche, Flur oder Zuhörer','Ein ungestörter Raum mit geschlossener Tür','Ein Vieraugengespräch','Ein Termin mit ausreichend Zeit'],
+        ['Gespräch','Wann sollte die Nachkontrolle eines Klärungsgesprächs erfolgen?','Nach etwa vier Wochen','Am selben Tag','Nach etwa einem Jahr','Gar nicht, das Gespräch genügt'],
+        ['Gespräch','Wie gibt man Regeln bekannt?','Schriftlich, begründet und früh','Mündlich und nebenbei','Erst nach dem ersten Verstoß','Nur über den Flurfunk'],
+        ['Gespräch','Welche Weisungsbefugnis hat ein Gruppenführer gegenüber einer anderen Wachabteilung?','Keine','Volle Weisungsbefugnis','Weisungsbefugnis nur im Einsatz','Weisungsbefugnis bei Dienstübergabe'],
+        ['Motivation','Was ordnet die Eisenhower-Matrix als wichtig und dringlich ein?','Sofort erledigen','Planen','Delegieren','Streichen'],
+        ['Motivation','Was gilt in der Eisenhower-Matrix für nicht wichtig, aber dringlich?','Delegieren','Sofort erledigen','Planen','Streichen'],
+        ['Motivation','Wie viel Zeit plant die ALPEN-Methode als Puffer ein?','Etwa 40 Prozent','Etwa 10 Prozent','Etwa 60 Prozent','Etwa 80 Prozent'],
+        ['Motivation','Was besagt das Pareto-Prinzip?','80 Prozent des Ergebnisses entstehen mit 20 Prozent des Aufwands','50 Prozent des Ergebnisses entstehen mit 50 Prozent des Aufwands','20 Prozent des Ergebnisses entstehen mit 80 Prozent des Aufwands','90 Prozent des Ergebnisses entstehen mit 10 Prozent des Aufwands'],
+        ['Motivation','Welche drei Bedürfnisse nennt die Selbstbestimmungstheorie von Ryan und Deci?','Autonomie, Kompetenz, soziale Eingebundenheit','Sicherheit, Status, Zugehörigkeit','Leistung, Macht, Anschluss','Hygiene, Motivation, Wachstum'],
+        ['Gesundheit','Was gehört zur Verhältnisprävention?','Übergabezeit, Dienstplan, Gefährdungsbeurteilung psychischer Belastungen','Coping-Strategien','Erlauber und Pausen','Beratung für einzelne Personen'],
+        ['Gesundheit','Welche drei Säulen hat das Gesundheitsmanagement?','Gesundheitsförderung, Arbeits- und Gesundheitsschutz, betriebliches Eingliederungsmanagement','Dienstsport, Impfung, Vorsorge','Prävention, Rehabilitation, Nachsorge','Ernährung, Bewegung, Schlaf'],
+        ['Gesundheit','Wann erfolgt die Erfolgskontrolle des Aktionsplans?','Nach vier Wochen und nach sechs Monaten','Nach einer Woche und nach einem Jahr','Nach drei Tagen und nach drei Monaten','Nur einmal am Ende des Jahres'],
+        ['Gesundheit','Welche Dos gehören zum Onboarding?','Pate, Checkliste „Startklar“, Regeln erklären','Ins kalte Wasser werfen','Regeln nur nebenbei erwähnen','Überforderung als Test einsetzen']
+      ]
+    },
+    rm:{
+      title:'Recht und Management',
+      lead:'Abfrage der Stichpunkte zu Recht (VAk Berlin) und Management (FeuAK Hamburg). Du kannst nach Teil filtern.',
+      key:'rm',
+      q:[
+        ['Recht','Wie ist die Recht-Klausur aufgebaut?','Verwaltungsakt und Rechtsschutz, Einsatzbefugnisse, Dienstrecht','Verfassungsrecht, Strafrecht, Zivilrecht','Haushaltsrecht, Vergaberecht, Dienstrecht','Baurecht, Einsatzbefugnisse, Disziplinarrecht'],
+        ['Recht','Welchen Antwortstil erwartet die Recht-Klausur?','Kurz definieren, subsumieren, Folge nennen','Ausführliches Gutachten ab dem Grundgesetz','Nur Paragrafen aufzählen','Freier Aufsatz ohne Normbezug'],
+        ['Recht','Auf welcher Norm beruht der Begriff des Verwaltungsakts?','§ 35 Satz 1 VwVfG','§ 14 OBG','§ 80 VwGO','§ 28 VwVfG'],
+        ['Recht','Welche Norm regelt die Auflage zu einer Erlaubnis?','§ 36 Abs. 2 Nr. 4 VwVfG','§ 35 Satz 2 VwVfG','§ 14 OBG','§ 37 Abs. 1 VwVfG'],
+        ['Recht','Auf welcher Norm beruht die Allgemeinverfügung?','§ 35 Satz 2 VwVfG','§ 35 Satz 1 VwVfG','§ 36 VwVfG','§ 41 VwVfG'],
+        ['Recht','Welche Norm ist die Grundlage einer eigenständigen Ordnungsverfügung ohne Erlaubnis?','§ 14 OBG','§ 15 OBG','§ 19 OBG','§ 44 BHKG'],
+        ['Recht','Wo ist die Anhörung vor Erlass eines Verwaltungsakts geregelt?','§ 28 Abs. 1 VwVfG','§ 39 VwVfG','§ 41 VwVfG','§ 80 Abs. 3 VwGO'],
+        ['Recht','Auf welcher Norm beruht die Anordnung der sofortigen Vollziehung?','§ 80 Abs. 2 Satz 1 Nr. 4 VwGO','§ 80 Abs. 1 VwGO','§ 80 Abs. 5 VwGO','§ 123 VwGO'],
+        ['Recht','Welche Folge hat die sofortige Vollziehung für ein Rechtsmittel?','Es hat keine aufschiebende Wirkung','Es hat aufschiebende Wirkung','Es ist unzulässig','Es gilt nur für das Widerspruchsverfahren'],
+        ['Recht','Welche Norm des VwVG NRW regelt die Ersatzvornahme?','§ 59','§ 60','§ 62','§ 63'],
+        ['Recht','Welche Norm des VwVG NRW regelt den unmittelbaren Zwang?','§ 62','§ 59','§ 60','§ 55'],
+        ['Recht','Welche Klageart wählt der Veranstalter gegen die Auflage?','Anfechtungsklage','Verpflichtungsklage','Feststellungsklage','Leistungsklage'],
+        ['Recht','Welche Klagefrist gilt bei ordnungsgemäßer Rechtsbehelfsbelehrung?','Ein Monat','Zwei Wochen','Zwei Monate','Ein Jahr'],
+        ['Recht','Was gilt in NRW grundsätzlich zum Vorverfahren?','Es gibt grundsätzlich kein Vorverfahren (§ 110 Abs. 1 JustG NRW)','Ein Widerspruchsverfahren ist immer Pflicht','Das Vorverfahren findet vor dem Verwaltungsgericht statt','Das Vorverfahren ist nur bei Baugenehmigungen entbehrlich'],
+        ['Recht','Wie wehrt sich der Veranstalter gegen eine sofort vollziehbare Auflage?','Antrag auf Wiederherstellung der aufschiebenden Wirkung nach § 80 Abs. 5 VwGO','Einstweilige Anordnung nach § 123 VwGO','Antrag auf Erlass einer Ersatzvornahme','Dienstaufsichtsbeschwerde bei der Aufsichtsbehörde'],
+        ['Recht','Wann kommt eine einstweilige Anordnung nach § 123 VwGO in Betracht?','Wenn der Veranstalter etwas begehrt, etwa eine Erlaubnis ohne die Auflage','Gegen die Auflage selbst','Immer bei sofortiger Vollziehung','Nur gegen Allgemeinverfügungen'],
+        ['Recht','Wer nimmt bis zur Übernahme der Einsatzleitung die Aufgabe nach § 37 Abs. 2 BHKG wahr?','Der zuerst eintreffende oder schon tätige Einheitsführer','Der Bürgermeister','Der Kreisbrandmeister','Der Leiter der Leitstelle'],
+        ['Recht','Wie ist Gefahr nach § 14 Abs. 1 OBG definiert?','Sachlage, bei der im Einzelfall mit hinreichender Wahrscheinlichkeit in absehbarer Zeit ein Schaden eintritt','Ein bereits eingetretener Schaden für die öffentliche Sicherheit','Eine bloße entfernte Möglichkeit eines Schadens','Jede Sachlage, die einen Anwohner stört'],
+        ['Recht','Welche Befugnisnorm gilt für das Betreten eines betroffenen Grundstücks?','§ 44 Abs. 2 Satz 1 BHKG','§ 43 Abs. 2 BHKG','§ 45 Abs. 1 BHKG','§ 48 BHKG'],
+        ['Recht','Welche OBG-Norm erlaubt das Betreten von Wohnungen bei gegenwärtiger Gefahr?','§ 24u Abs. 1 Nr. 4 OBG','§ 24o OBG','§ 19 OBG','§ 15 OBG'],
+        ['Recht','Wo steht das Zitiergebot für die Einschränkung von Art. 13 GG?','§ 48 BHKG','§ 45 BHKG','§ 44 BHKG','§ 37 BHKG'],
+        ['Recht','Welche Norm erlaubt den Platzverweis gegen Personen, die den Einsatz behindern?','§ 24o Abs. 1 Satz 2 OBG','§ 24u OBG','§ 19 OBG','§ 14 OBG'],
+        ['Recht','Auf welcher Norm beruht die Inanspruchnahme eines Notstromaggregats bei einem Dritten?','§ 43 Abs. 2 BHKG in Verbindung mit § 19 OBG','§ 44 Abs. 2 Satz 2 BHKG','§ 45 Abs. 1 BHKG','§ 24o OBG'],
+        ['Recht','Welche Norm ist die Grundlage des Entschädigungsanspruchs?','§ 45 Abs. 1 BHKG','§ 43 Abs. 1 BHKG','§ 44 Abs. 2 BHKG','§ 19 OBG'],
+        ['Recht','Wer schuldet die Entschädigung nach § 45 Abs. 2 BHKG?','Die Gemeinde des Schadensortes','Der Störer','Das Land NRW','Die Aufsichtsbehörde'],
+        ['Recht','Wie ordnest du die Zusammenarbeit mit dem THW rechtlich ein?','Amtshilfe nach Art. 35 Abs. 1 GG, §§ 4 und 5 VwVfG NRW','Auftragsverwaltung nach Art. 85 GG','Selbsteintrittsrecht der Feuerwehr','Innerbehördliche Zusammenarbeit der Gemeinde'],
+        ['Recht','Wann liegt ein Dienstvergehen vor?','Bei schuldhafter Verletzung der Dienstpflichten (§ 47 Abs. 1 Satz 1 BeamtStG)','Bei jeder Pflichtverletzung, auch ohne Verschulden','Nur bei einer Straftat','Nur bei Verletzung der Dienstzeitregelung'],
+        ['Recht','Wo ist die Nebentätigkeit geregelt, die eine Genehmigung braucht?','§ 40 BeamtStG, §§ 49 und 52 LBG NRW','§ 42 BeamtStG','§ 34 Satz 3 BeamtStG','§ 17 LDG NRW'],
+        ['Recht','Welche Norm betrifft die Annahme von Geschenken in Bezug auf das Amt?','§ 42 BeamtStG','§ 40 BeamtStG','§ 47 BeamtStG','§ 13 LDG NRW'],
+        ['Recht','Was ist bei Verdacht auf ein Dienstvergehen zu tun?','Unverzüglich der dienstvorgesetzten Stelle melden','Den Kollegen selbst disziplinieren','Abwarten, bis ein Schaden eintritt','Direkt Strafanzeige bei der Polizei erstatten'],
+        ['Recht','Welche Maßnahme ist im LDG NRW nicht als Disziplinarmaßnahme vorgesehen?','Abmahnung','Verweis','Geldbuße','Zurückstufung'],
+        ['Recht','Was regelt § 45 BHKG im Unterschied zu § 43 BHKG?','§ 45 ist die Folge (Entschädigung), § 43 die Inanspruchnahme','§ 45 ist die Inanspruchnahme, § 43 die Entschädigung','Beide regeln das Betreten von Grundstücken','§ 45 regelt den Platzverweis, § 43 die Einsatzleitung'],
+        ['Management','Welche drei Besonderheiten hat das Haushaltswesen gegenüber einem Unternehmensbudget?','Langer Weg, Jährlichkeitsprinzip, Entscheidung bei der Politik','Kurzer Dienstweg, Mehrjahresbudget, Entscheidung beim Amtsleiter','Gewinnorientierung, Jährlichkeit, Entscheidung beim Aufsichtsrat','Langer Weg, Rücklagenbildung, Entscheidung bei der Verwaltung'],
+        ['Management','Wie lange kann der Weg von der Bedarfsanmeldung bis zum veröffentlichten Haushalt dauern?','Bis zu 18 Monate','Bis zu 3 Monate','Bis zu 6 Monate','Mindestens 5 Jahre'],
+        ['Management','Was bedeutet das Jährlichkeitsprinzip?','Mittel gelten für ein Haushaltsjahr und verfallen, wenn sie nicht rechtzeitig verwendet werden','Mittel werden automatisch ins nächste Jahr übertragen','Jede Beschaffung muss jährlich neu ausgeschrieben werden','Der Haushalt wird jährlich von der Aufsicht neu erstellt'],
+        ['Management','Wer macht im Haushaltsverfahren was?','Verwaltung schlägt vor, Rat beschließt, Aufsichtsbehörde genehmigt','Rat schlägt vor, Verwaltung beschließt, Aufsichtsbehörde genehmigt','Aufsichtsbehörde schlägt vor, Rat beschließt, Verwaltung genehmigt','Verwaltung beschließt und veröffentlicht allein'],
+        ['Management','Was gilt bis zur Veröffentlichung des Haushalts?','Vorläufige Haushaltsführung, keine Vergabe','Freie Vergabe nach Bedarf','Vergabe bis zur Höhe des Vorjahres','Vergabe nur im Katastrophenfall'],
+        ['Management','Wie wird der Ist-Personalfaktor berechnet?','8.760 Stunden im Jahr geteilt durch die Netto-Jahresarbeitszeit einer Person','Netto-Jahresarbeitszeit geteilt durch 8.760 Stunden','Anzahl der Stellen geteilt durch die Zahl der Wachen','Wochenstunden mal 52 geteilt durch 12'],
+        ['Management','Wie viele Personen braucht eine rund um die Uhr besetzte Funktion bei etwa 2.503 Jahresstunden?','Rund 3,5 Personen','Rund 2,5 Personen','Rund 4,8 Personen','Rund 5,2 Personen'],
+        ['Management','Welche Zielgröße gilt für den Erfüllungsgrad im Kennzahlencontrolling?','95 bis unter 100 Prozent','50 bis 60 Prozent','80 bis 85 Prozent','Über 110 Prozent'],
+        ['Management','Aus welchen drei Teilen besteht ein Planungsziel?','Planungsfrist, taktische Einheiten, Erreichungsgrad','Hilfsfrist, Fahrzeugzahl, Wachenstandort','Schutzziel, Haushaltsmittel, Personalstärke','Einsatzzeit, Einsatzmittel, Einsatzbefehl'],
+        ['Management','Worauf gründet die Feuerwehrbedarfsplanung?','Auf Bemessungsszenarien wie dem kritischen Wohnungsbrand','Auf dem Haushaltsvolumen des Vorjahres','Auf der Zahl der Einsätze eines Jahres','Auf dem Personalbestand der Nachbarwehr'],
+        ['Management','Wofür steht der Utilitarismus bei der Bedarfsplanung?','Größter Nutzen für die meisten','Gleiche Hilfe für alle','Möglichst wenig staatlicher Eingriff','Vorrang für besonders Schutzbedürftige'],
+        ['Management','Wie ist die Hilfsfrist rechtlich geregelt?','Nur in zwei Bundesländern gesetzlich definiert, sonst kommunaler Gestaltungsspielraum','In allen Bundesländern einheitlich geregelt','Bundesweit durch die FwDV 100','Ausschließlich durch die AGBF'],
+        ['Management','Wie oft wird ein Brandschutzbedarfsplan in der Regel fortgeschrieben?','Meist alle fünf Jahre','Jährlich','Alle zehn Jahre','Nur bei Neubau einer Wache'],
+        ['Management','Welche Werte nennt das AGBF-Schutzziel für den Erstangriff?','10 Funktionen innerhalb von 8 Minuten','6 Funktionen innerhalb von 8 Minuten','10 Funktionen innerhalb von 13 Minuten','16 Funktionen innerhalb von 5 Minuten'],
+        ['Management','Wann sollen nach dem AGBF-Schutzziel weitere 6 Funktionen eintreffen?','Nach 13 Minuten','Nach 8 Minuten','Nach 5 Minuten','Nach 18 Minuten'],
+        ['Management','Wie hat sich der Erreichungsgrad des AGBF-Schutzziels entwickelt?','1998 95 Prozent, 2015 gesenkt auf 90 Prozent','1998 90 Prozent, 2015 angehoben auf 95 Prozent','1998 100 Prozent, 2015 gesenkt auf 80 Prozent','Er ist seit 1998 unverändert bei 85 Prozent'],
+        ['Management','Welches Leitszenario liegt dem AGBF-Schutzziel zugrunde?','Der kritische Wohnungsbrand','Der Großbrand im Industriebetrieb','Der Verkehrsunfall mit mehreren Verletzten','Der Dachstuhlbrand'],
+        ['Management','Welchen Status hat das AGBF-Schutzziel?','Orientierung, kein Rechtsmaßstab','Verbindliche Rechtsnorm','Bundesgesetzlich festgelegte Hilfsfrist','Verbindliche Vorgabe der Bezirksregierung'],
+        ['Management','Wie wird im Unterschied zum Brandschutz der Katastrophenschutz geplant?','Qualitativ, über Szenarien','Quantitativ, über feste Zeiten und Zahlen','Gar nicht, nur reaktiv','Ausschließlich nach Einwohnerzahl'],
+        ['Management','Nach welchen Kriterien werden KatS-Szenarien bewertet?','Eintrittswahrscheinlichkeit, Schadensausmaß, Exposition, Leistungsfähigkeit der Kräfte','Kosten, Dauer, Personalbedarf','Hilfsfrist, Einsatzmittel, Erreichungsgrad','Medieninteresse, Bevölkerungszahl, Jahreszeit'],
+        ['Management','Wer ist für die KatS-Bedarfsplanung zuständig?','Die untere Katastrophenschutzbehörde','Das Bundesamt für Bevölkerungsschutz','Die Leitstelle','Die Bezirksregierung allein'],
+        ['Management','Was kennzeichnet die Kameralistik?','Zahlungsorientiert, bildet Einnahmen und Ausgaben ab','Doppelte Buchführung mit Bilanz','Erfassung des Ressourcenverbrauchs mit Abschreibungen','Vollständiger Vermögensausweis mit Pensionsrückstellungen'],
+        ['Management','Welcher Gedanke steht hinter der Doppik?','Generationengerechtigkeit','Gewinnmaximierung','Schuldenfreiheit des Staates','Schnellere Genehmigung durch die Aufsicht'],
+        ['Management','Was versteht man unter indirekter Wertschöpfung der Feuerwehr?','Der vermiedene Schaden, der Wert erhält','Gewinn aus Gebühren','Einnahmen aus Brandsicherheitswachen','Der Verkauf ausgesonderter Fahrzeuge'],
+        ['Management','Was bedeutet „neutral“ beim Leistungsverzeichnis?','Es beschreibt, was beschafft werden soll, nicht welches Fabrikat','Es nennt ein bevorzugtes Fabrikat mit dem Zusatz „oder gleichwertig“','Es wird erst nach dem Zuschlag erstellt','Es enthält keine technischen Angaben'],
+        ['Management','Was gilt vor der Ausschreibung?','Markterkundung ist erlaubt, Absprachen mit Anbietern nicht','Absprachen mit einem Anbieter sind erlaubt','Markterkundung ist verboten','Die Ausschreibung kann vor Freigabe der Mittel erfolgen'],
+        ['Management','Auf welches Angebot erfolgt der Zuschlag?','Auf das wirtschaftlichste Angebot','Auf das billigste Angebot','Auf das Angebot des ortsansässigen Anbieters','Auf das zuerst eingegangene Angebot']
+      ]
+    },
+    kl2:{
+      title:'Klausur 2 (Vorbeugender Brandschutz und Stabsarbeit)',
+      lead:'Abfrage der Stichpunkte zu VB (Brandschutzkonzept, IdF NRW) und Stabsarbeit. Du kannst nach Teil filtern.',
+      key:'kl2',
+      q:[
+        ['VB','Zu wie vielen Punkten musst du in der VB-Klausur mindestens Stellung nehmen?','Zu mindestens 5 von 8 Punkten','Zu allen 8 Punkten','Zu mindestens 3 von 8 Punkten','Zu allen 24 Lösungsvorschlägen'],
+        ['VB','Was gehört in der VB-Klausur zu jedem Punkt?','Problem, Begründung aus Feuerwehrsicht, Lösung','Paragraf, Zitat, Urteil','Ursache, Schuldiger, Strafe','Kosten, Nutzen, Frist'],
+        ['VB','Wie sind die 24 Lösungsvorschläge der VB-Klausur zu verstehen?','Als Prüfervorgaben, nicht als 24 Fehler','Als 24 Pflichtpunkte','Als Fehlerliste, von der mindestens 20 zu nennen sind','Als Auswahl, aus der genau einer gewertet wird'],
+        ['VB','Welche Zeit gilt in der VB-Klausur?','Etwa 30 Minuten Einlesen und 90 Minuten Bearbeitung','Etwa 60 Minuten Einlesen und 60 Minuten Bearbeitung','Etwa 15 Minuten Einlesen und 45 Minuten Bearbeitung','Etwa 30 Minuten Einlesen und 150 Minuten Bearbeitung'],
+        ['VB','Welche Regelwerksebene ist rechtlich verbindlich?','Die Landesbauordnung','Die Musterbauordnung','Das DVGW-Arbeitsblatt W 405','Ein Merkblatt der Feuerwehr'],
+        ['VB','Wer ist für das Bauordnungsrecht zuständig?','Die Länder','Der Bund','Die Gemeinden','Die Bauministerkonferenz'],
+        ['VB','Welche Norm der MBO ist die Grundsatznorm für den Brandschutz?','§ 14 MBO','§ 3 MBO','§ 26 MBO','§ 51 MBO'],
+        ['VB','Welche vier Schutzziele nennt § 14 MBO?','Entstehung, Ausbreitung, Rettung, Löscharbeiten','Entstehung, Erkennung, Alarmierung, Löschung','Ausbreitung, Rettung, Evakuierung, Nachsorge','Vorbeugung, Abwehr, Rettung, Nachbereitung'],
+        ['VB','Welche Baustoffklasse bedeutet schwerentflammbar?','B1','A1','B2','B3'],
+        ['VB','Was bedeutet das Kurzzeichen -AB bei Bauteilen?','Wesentliche Teile nichtbrennbar','Alle Teile nichtbrennbar','Brennbar mit nichtbrennbarer Bekleidung','Brennbar'],
+        ['VB','Wofür steht das Kürzel I nach DIN EN 13501-2?','Wärmedämmung','Tragfähigkeit','Raumabschluss','Rauchdichtheit'],
+        ['VB','Welche Feuerwiderstandsklasse bedeutet hochfeuerhemmend?','F60','F30','F90','F120'],
+        ['VB','Was leistet eine G-Verglasung?','Nur Raumabschluss','Raumabschluss und Wärmeschutz','Nur Rauchdichtheit','Nur Wärmeschutz'],
+        ['VB','Bis zu welcher Höhe reicht die Gebäudeklasse 4?','Bis 13 m','Bis 7 m','Bis 22 m','Bis 30 m'],
+        ['VB','Welche Feuerwiderstandsklasse brauchen tragende Wände und Stützen in Gebäudeklasse 5?','Feuerbeständig (F90)','Feuerhemmend (F30)','Hochfeuerhemmend (F60)','Keine Anforderung'],
+        ['VB','Ab welcher Höhe (OKFF) beginnt das Hochhaus?','Über 22 m','Über 13 m','Über 7 m','Über 60 m'],
+        ['VB','Wie groß ist ein Brandabschnitt in der Regel höchstens?','40 m × 40 m, also 1.600 m²','30 m × 30 m, also 900 m²','50 m × 50 m, also 2.500 m²','100 m × 100 m, also 10.000 m²'],
+        ['VB','Wie lang darf ein Rauchabschnitt im notwendigen Flur höchstens sein?','30 m','15 m','40 m','50 m'],
+        ['VB','Bei welchem Abstand zur Grundstücksgrenze ist grundsätzlich eine Gebäudeabschlusswand erforderlich?','Bei weniger als 2,50 m','Bei weniger als 1,00 m','Bei weniger als 7,50 m','Bei mehr als 2,50 m'],
+        ['VB','Wie viele Rettungswege braucht eine Nutzungseinheit mit Aufenthaltsräumen?','Zwei','Einen','Drei','Vier'],
+        ['VB','Wie lang darf ein Stichflur zu einem Sicherheitstreppenraum höchstens sein?','15 m','30 m','35 m','50 m'],
+        ['VB','Wie weit darf der notwendige Treppenraum von jeder Stelle eines Aufenthaltsraums höchstens entfernt sein?','35 m','15 m','30 m','50 m'],
+        ['VB','Welche Mindestmaße hat ein Fenster als Rettungsweg?','0,90 m × 1,20 m','0,60 m × 0,90 m','1,00 m × 1,50 m','0,50 m × 1,00 m'],
+        ['VB','Ab welcher Rettungshöhe ist eine Feuerwehrzufahrt erforderlich?','Über 8 m','Über 5 m','Über 13 m','Über 22 m'],
+        ['VB','Welche Räume müssen nach § 48 Abs. 4 MBO mit Rauchwarnmeldern ausgestattet sein?','Schlafräume, Kinderzimmer und Flure zu Aufenthaltsräumen','Nur Küchen','Nur Treppenräume','Nur Kellerräume'],
+        ['VB','Wann ist eine Brandmeldeanlage für die Feuerwehr wirksam?','Nur mit Aufschaltung auf die Leitstelle','Sobald sie installiert ist','Wenn sie im Keller steht','Wenn sie nur die Nutzer alarmiert'],
+        ['VB','Wie nennt man einen Sonderbau ohne eigene Sonderbau-Regelung?','Ungeregelter Sonderbau, Anforderungen im Einzelfall nach § 51 MBO','Geregelter Sonderbau nach Verordnung','Regelbau nach MBO','Genehmigungsfreies Vorhaben'],
+        ['VB','Was bedeutet Lex specialis bei Sonderbauten?','Die Sonderbauregelung geht der MBO vor','Die MBO geht der Sonderbauregelung vor','Beide gelten gleichrangig','Die Regelung gilt nur für Altbauten'],
+        ['VB','Ab wie vielen Besuchern gilt die Versammlungsstättenverordnung?','Mehr als 200 Besucher','Mehr als 50 Besucher','Mehr als 500 Besucher','Mehr als 1.000 Besucher'],
+        ['VB','Ab wie vielen Gastbetten gilt die Beherbergungsstättenverordnung?','Mehr als 12 Gastbetten','Mehr als 6 Gastbetten','Mehr als 30 Gastbetten','Mehr als 60 Gastbetten'],
+        ['VB','Ab welcher Fläche ist eine Garage eine Großgarage?','Über 1.000 m²','Über 100 m²','Über 500 m²','Über 2.500 m²'],
+        ['VB','Wie viel Prozent der Grundfläche soll die Rauchableitung in Hallen von Schulen betragen?','1 Prozent','10 Prozent','0,1 Prozent','5 Prozent'],
+        ['VB','Welche Löschwassermenge verlangt ein B-Rohr etwa?','Etwa 800 l/min','Etwa 100 l/min','Etwa 400 l/min','Etwa 2.000 l/min'],
+        ['VB','Nach welcher Norm wird eine Zufahrt für die Feuerwehr ausgebaut?','DIN 14090','DIN 4102','DIN 18230','DIN EN 13501'],
+        ['VB','Wie groß muss die Rauchableitungsöffnung am Treppenraum mindestens sein, wenn sie oben liegt?','Mindestens 1 m²','Mindestens 0,10 m²','Mindestens 0,50 m²','Mindestens 5 m²'],
+        ['Stab','Welches Modell gilt bei Großeinsatzlage und Katastrophe in NRW?','Zwei-Stäbe-Modell: Einsatzleitung und Krisenstab','Ein-Stab-Modell unter dem Einsatzleiter','Drei-Stäbe-Modell mit Bezirksregierung','Stabsmodell nur für die Leitstelle'],
+        ['Stab','Wer führt nach dem Zwei-Stäbe-Modell administrativ-organisatorisch?','Der Krisenstab (§ 36 BHKG)','Die Einsatzleitung (§ 37 BHKG)','Die Leitstelle','Der Kreisbrandmeister'],
+        ['Stab','Wer entscheidet, ob eine Großeinsatzlage oder Katastrophe vorliegt?','Der HVB, beraten vom Kreisbrandmeister','Der Einsatzleiter allein','Die Leitstelle','Die Bezirksregierung'],
+        ['Stab','Wofür steht die Führungsstufe D?','Führen mit Führungsstab','Führen ohne Führungsstab','Führen im Trupp','Führen durch den Gruppenführer'],
+        ['Stab','Was ist ein SAE?','Stab für außergewöhnliche Ereignisse in kreisangehörigen Kommunen','Sondereinsatzeinheit der Polizei','Stab für administrative Einsätze im Kreis','Sachgebiet für Einsatzerfassung'],
+        ['Stab','Welche Aufgabe hat das Sachgebiet S 2?','Lage','Personal und Innerer Dienst','Versorgung','Presse und Medienarbeit'],
+        ['Stab','Welche Aufgabe hat das Sachgebiet S 4?','Versorgung','Lage','Einsatz','IuK'],
+        ['Stab','Welche Aufgabe hat das Sachgebiet S 5?','Presse und Medienarbeit','Versorgung','Lage','IuK'],
+        ['Stab','Welche Aufgabe hat das Sachgebiet S 6?','IuK (Information und Kommunikation)','Presse und Medienarbeit','Einsatz','Personal'],
+        ['Stab','Wie legt man Sachgebiete bei knappem Personal zusammen?','S4 mit S1, S2 mit S3, S5 zu S2, S6 zu S3','S1 mit S2, S3 mit S4, S5 mit S6','Alle Sachgebiete zu einem zusammenfassen','S3 mit S5, S4 mit S6'],
+        ['Stab','Was ist der erste Punkt des Sieben-Punkte-Plans bei Arbeitsaufnahme des Stabes?','Einsatzraum strukturieren','Eigenschutz veranlassen','Nachforderung kalkulieren','Kommunikation schaffen'],
+        ['Stab','Was ist das Einsatztagebuch?','Ein urkundlicher, chronologischer Nachweis, gerichtsfest','Eine persönliche Notiz des Einsatzleiters','Eine Kräfteübersicht','Ein Pressetext'],
+        ['Stab','Welche Farben hat der Vierfach-Nachrichtenvordruck?','Weiß, gelb, rot, grün','Weiß, blau, rot, grün','Weiß, gelb, rot, blau','Gelb, grün, blau, schwarz'],
+        ['Stab','Welche fünf Punkte hat das Befehlsschema?','Lage, Auftrag, Durchführung, Versorgung, Führung und Kommunikation','Ziel, Mittel, Weg, Frist, Kontrolle','Wo, Wann, Was, Wie, Wer','Lage, Beurteilung, Entschluss, Planung, Kontrolle'],
+        ['Stab','Wer beruft den Krisenstab ein?','Der HVB','Der Einsatzleiter','Die Leitstelle','Der Kreisbrandmeister allein'],
+        ['Stab','Wann ist die Sofortmeldung nach dem Meldeerlass NRW abzugeben?','Spätestens 30 Minuten nach Bekanntwerden','Spätestens 2 Stunden nach Bekanntwerden','Spätestens 12 Stunden nach Bekanntwerden','Erst am nächsten Werktag'],
+        ['Stab','Ab wie vielen Personen ist eine Räumung oder Evakuierung nach dem Meldeerlass meldepflichtig?','Mehr als 50 Personen','Mehr als 10 Personen','Mehr als 500 Personen','Mehr als 1.000 Personen'],
+        ['Stab','Was geht mit Arbeitsaufnahme des Krisenstabs auf ihn über?','Das Meldewesen und die Bevölkerungswarnung','Die operativ-taktische Führung','Die Aufgaben der Leitstelle','Die Einsatzleitung vor Ort'],
+        ['Stab','Wie läuft der Führungsvorgang nach FwDV 100 ab?','Lagefeststellung, Planung, Befehlsgebung, danach von vorn','Befehlsgebung, Planung, Lagefeststellung','Planung, Befehlsgebung, Nachbereitung','Alarmierung, Anfahrt, Einsatz'],
+        ['Stab','Wofür steht das F in FOR-DEC?','Facts','Fehler','Führung','Fristen'],
+        ['Stab','Welches Risiko birgt die Gruppenentscheidung?','Illusion der Einstimmigkeit','Zu viele kritische Stimmen','Zu lange Informationssuche','Zu große Risikofreude durch Einzelne'],
+        ['Stab','Wie arbeitet man in der Stabsarbeit mit der Zeit?','Zeitstrahl mit Rückwärtsplanung','Planung nur für den worst case','Planung ohne Zeitannahmen','Starre Zeitvorgaben ohne Annahmen']
+      ]
+    }
+  };
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const shuffle=a=>{ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; };
+  const LS_KEY='bvi_lbmc_best';
+  const best=()=>{ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } };
+  const saveBest=(k,v)=>{ try{ const b=best(); if(!b[k]||v>b[k]) b[k]=v; localStorage.setItem(LS_KEY,JSON.stringify(b)); }catch(e){} };
+  let cur=null, st=null;
+  const VIEW={ibk:'v-lb-ibk-mc',rm:'v-lb-feuak-mc',kl2:'v-lb-vb-mc'};
+  const rootEl=()=>{ const v=document.getElementById(VIEW[cur]); return v&&v.querySelector('.lbmc'); };
+
+  function parts(set){ return Array.from(new Set(set.q.map(x=>x[0]))); }
+  function render(){
+    const r=rootEl(); if(!r) return;
+    const set=SETS[cur];
+    if(!st||st.phase==='start'){
+      const ps=parts(set), b=best()[cur];
+      let h='<div class="m-card"><h2 class="lbsim-h">'+esc(set.title)+'</h2><p>'+esc(set.lead)+'</p>';
+      h+='<p class="lbmc-meta">'+set.q.length+' Fragen · jeweils eine richtige Antwort · Auswertung nach jeder Frage'+(b!=null?' · Bestes Ergebnis: '+b+' Prozent':'')+'</p>';
+      if(ps.length>1){
+        h+='<div class="lbmc-parts" role="group" aria-label="Teil wählen">';
+        ['Alle'].concat(ps).forEach(p=>{ const on=(st&&st.part||'Alle')===p; h+='<button type="button" class="lbmc-chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="LBMC.part(\''+esc(p)+'\')">'+esc(p)+'</button>'; });
+        h+='</div>';
+      }
+      h+='<div class="lbsim-pick"><button type="button" class="btn btn-primary" onclick="LBMC.start()">Test starten</button></div></div>';
+      r.innerHTML=h; return;
+    }
+    if(st.phase==='run'){
+      const i=st.i, n=st.items.length, it=st.items[i], ans=st.ans[i];
+      let h='<div class="lbsim-prog"><div class="bar"><i style="width:'+Math.round(i/n*100)+'%"></i></div><span class="lbsim-k">Frage '+(i+1)+' von '+n+' · '+esc(it.part)+'</span></div>';
+      h+='<div class="m-card"><p class="lbmc-q">'+esc(it.q)+'</p><div class="lbmc-opts" role="group" aria-label="Antworten">';
+      it.o.forEach((o,k)=>{
+        let c='lbmc-o';
+        if(ans!=null){ if(k===it.right) c+=' ok'; else if(k===ans) c+=' bad'; }
+        h+='<button type="button" class="'+c+'"'+(ans!=null?' disabled':'')+' onclick="LBMC.pick('+k+')"><span class="lbmc-l">'+'ABCD'[k]+'</span><span>'+esc(o)+'</span></button>';
+      });
+      h+='</div>';
+      if(ans!=null){
+        h+='<p class="lbmc-fb '+(ans===it.right?'ok':'bad')+'" role="status">'+(ans===it.right?'Richtig.':'Nicht richtig. Richtig ist: '+esc(it.o[it.right]))+'</p>';
+        h+='<button type="button" class="btn btn-primary lbsim-go" onclick="LBMC.next()">'+(i+1<n?'Nächste Frage':'Auswertung')+'</button>';
+      }
+      h+='</div><button type="button" class="btn btn-ghost" onclick="LBMC.stop()">Test abbrechen</button>';
+      r.innerHTML=h; return;
+    }
+    if(st.phase==='end'){
+      const n=st.items.length, ok=st.ans.filter((a,i)=>a===st.items[i].right).length, pct=Math.round(ok/n*100);
+      const wrong=st.items.filter((it,i)=>st.ans[i]!==it.right);
+      let h='<div class="m-card"><h2 class="lbsim-h">Ergebnis</h2><p class="lbmc-score">'+ok+' von '+n+' richtig · '+pct+' Prozent</p>';
+      if(wrong.length){
+        h+='<h3 class="lbmc-wh">Falsch beantwortet</h3><ul class="lbmc-wl">';
+        wrong.forEach(it=>{ h+='<li><b>'+esc(it.q)+'</b><br>Richtig: '+esc(it.o[it.right])+'</li>'; });
+        h+='</ul>';
+      }
+      h+='<div class="lbsim-pick">';
+      if(wrong.length) h+='<button type="button" class="btn btn-primary" onclick="LBMC.again(true)">Falsche wiederholen ('+wrong.length+')</button>';
+      h+='<button type="button" class="btn btn-ghost" onclick="LBMC.start()">Neu mischen und starten</button><button type="button" class="btn btn-ghost" onclick="LBMC.stop()">Zur Auswahl</button></div></div>';
+      r.innerHTML=h;
+    }
+  }
+  function build(list){
+    return shuffle(list).map(x=>{
+      const opts=shuffle([0,1,2,3]).map(i=>x.o[i]);
+      return {part:x.part,q:x.q,o:opts,right:opts.indexOf(x.o[0])};
+    });
+  }
+  function norm(set,part){
+    return set.q.filter(x=>!part||part==='Alle'||x[0]===part).map(x=>({part:x[0],q:x[1],o:[x[2],x[3],x[4],x[5]]}));
+  }
+  return {
+    SETS,
+    init(key){ cur=key; if(!st||st.key!==key) st={key:key,phase:'start',part:'Alle'}; else if(st.phase==='run'&&!st.items) st.phase='start'; render(); },
+    part(p){ st.part=p; render(); },
+    start(){ const part=(st&&st.part)||'Alle'; st={key:cur,part:part,phase:'run',i:0,ans:[],items:build(norm(SETS[cur],part))}; render(); window.scrollTo({top:0}); },
+    pick(k){ if(st.ans[st.i]!=null) return; st.ans[st.i]=k; render(); },
+    next(){ if(st.i+1<st.items.length){ st.i++; render(); window.scrollTo({top:0}); } else { st.phase='end'; const ok=st.ans.filter((a,i)=>a===st.items[i].right).length; if(st.items.length>=SETS[cur].q.length-5) saveBest(cur,Math.round(ok/st.items.length*100)); render(); window.scrollTo({top:0}); } },
+    again(onlyWrong){ const wrong=st.items.filter((it,i)=>st.ans[i]!==it.right).map(it=>({part:it.part,q:it.q,o:[it.o[it.right]].concat(it.o.filter((o,k)=>k!==it.right))})); const part=st.part; st={key:cur,part:part,phase:'run',i:0,ans:[],items:build(wrong)}; render(); window.scrollTo({top:0}); },
+    stop(){ st={key:cur,phase:'start',part:(st&&st.part)||'Alle'}; render(); window.scrollTo({top:0}); }
+  };
+})();
