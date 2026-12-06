@@ -186,80 +186,91 @@ const LBMC=(function(){
       ]
     }
   };
-  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const VIEW={ibk:'lbq-ibk',rm:'lbq-rm',kl2:'lbq-kl2'};   // Container direkt im Abschnitt der Laufbahn-Übersicht
+  const SFX={ibk:'-lbi',rm:'-lbr',kl2:'-lbk'};
   const shuffle=a=>{ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; };
-  const LS_KEY='bvi_lbmc_best';
-  const best=()=>{ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } };
-  const saveBest=(k,v)=>{ try{ const b=best(); if(!b[k]||v>b[k]) b[k]=v; localStorage.setItem(LS_KEY,JSON.stringify(b)); }catch(e){} };
-  let cur=null, st=null;
-  const VIEW={ibk:'v-lb-ibk-mc',rm:'v-lb-feuak-mc',kl2:'v-lb-vb-mc'};
-  const rootEl=()=>{ const v=document.getElementById(VIEW[cur]); return v&&v.querySelector('.lbmc'); };
+  const quizzes={};
 
-  function parts(set){ return Array.from(new Set(set.q.map(x=>x[0]))); }
-  function render(){
-    const r=rootEl(); if(!r) return;
-    const set=SETS[cur];
-    if(!st||st.phase==='start'){
-      const ps=parts(set), b=best()[cur];
-      let h='<div class="m-card"><h2 class="lbsim-h">'+esc(set.title)+'</h2><p>'+esc(set.lead)+'</p>';
-      h+='<p class="lbmc-meta">'+set.q.length+' Fragen · jeweils eine richtige Antwort · Auswertung nach jeder Frage'+(b!=null?' · Bestes Ergebnis: '+b+' Prozent':'')+'</p>';
-      if(ps.length>1){
-        h+='<div class="lbmc-parts" role="group" aria-label="Teil wählen">';
-        ['Alle'].concat(ps).forEach(p=>{ const on=(st&&st.part||'Alle')===p; h+='<button type="button" class="lbmc-chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="LBMC.part(\''+esc(p)+'\')">'+esc(p)+'</button>'; });
-        h+='</div>';
-      }
-      h+='<div class="lbsim-pick"><button type="button" class="btn btn-primary" onclick="LBMC.start()">Test starten</button></div></div>';
-      r.innerHTML=h; return;
-    }
-    if(st.phase==='run'){
-      const i=st.i, n=st.items.length, it=st.items[i], ans=st.ans[i];
-      let h='<div class="lbsim-prog"><div class="bar"><i style="width:'+Math.round(i/n*100)+'%"></i></div><span class="lbsim-k">Frage '+(i+1)+' von '+n+' · '+esc(it.part)+'</span></div>';
-      h+='<div class="m-card"><p class="lbmc-q">'+esc(it.q)+'</p><div class="lbmc-opts" role="group" aria-label="Antworten">';
-      it.o.forEach((o,k)=>{
-        let c='lbmc-o';
-        if(ans!=null){ if(k===it.right) c+=' ok'; else if(k===ans) c+=' bad'; }
-        h+='<button type="button" class="'+c+'"'+(ans!=null?' disabled':'')+' onclick="LBMC.pick('+k+')"><span class="lbmc-l">'+'ABCD'[k]+'</span><span>'+esc(o)+'</span></button>';
-      });
-      h+='</div>';
-      if(ans!=null){
-        h+='<p class="lbmc-fb '+(ans===it.right?'ok':'bad')+'" role="status">'+(ans===it.right?'Richtig.':'Nicht richtig. Richtig ist: '+esc(it.o[it.right]))+'</p>';
-        h+='<button type="button" class="btn btn-primary lbsim-go" onclick="LBMC.next()">'+(i+1<n?'Nächste Frage':'Auswertung')+'</button>';
-      }
-      h+='</div><button type="button" class="btn btn-ghost" onclick="LBMC.stop()">Test abbrechen</button>';
-      r.innerHTML=h; return;
-    }
-    if(st.phase==='end'){
-      const n=st.items.length, ok=st.ans.filter((a,i)=>a===st.items[i].right).length, pct=Math.round(ok/n*100);
-      const wrong=st.items.filter((it,i)=>st.ans[i]!==it.right);
-      let h='<div class="m-card"><h2 class="lbsim-h">Ergebnis</h2><p class="lbmc-score">'+ok+' von '+n+' richtig · '+pct+' Prozent</p>';
-      if(wrong.length){
-        h+='<h3 class="lbmc-wh">Falsch beantwortet</h3><ul class="lbmc-wl">';
-        wrong.forEach(it=>{ h+='<li><b>'+esc(it.q)+'</b><br>Richtig: '+esc(it.o[it.right])+'</li>'; });
-        h+='</ul>';
-      }
-      h+='<div class="lbsim-pick">';
-      if(wrong.length) h+='<button type="button" class="btn btn-primary" onclick="LBMC.again(true)">Falsche wiederholen ('+wrong.length+')</button>';
-      h+='<button type="button" class="btn btn-ghost" onclick="LBMC.start()">Neu mischen und starten</button><button type="button" class="btn btn-ghost" onclick="LBMC.stop()">Zur Auswahl</button></div></div>';
-      r.innerHTML=h;
-    }
-  }
-  function build(list){
-    return shuffle(list).map(x=>{
-      const opts=shuffle([0,1,2,3]).map(i=>x.o[i]);
-      return {part:x.part,q:x.q,o:opts,right:opts.indexOf(x.o[0])};
+  // Fragen im Format der IdF-Klausur: Teil = Themenbereich, richtige Antwort steht zufällig verteilt
+  function toQuiz(set){
+    return set.q.map((x,i)=>{
+      const o=shuffle([0,1,2,3]), opts=o.map(k=>x[2+k]);
+      return {id:i+1,cat:x[0],type:'mc',q:x[1],opts:opts,correct:o.indexOf(0),exp:'Richtig: '+x[2]};
     });
   }
-  function norm(set,part){
-    return set.q.filter(x=>!part||part==='Alle'||x[0]===part).map(x=>({part:x[0],q:x[1],o:[x[2],x[3],x[4],x[5]]}));
+  // Gleicher Aufbau wie die IdF-Klausur (Lernmodus mit „Antwort prüfen“, Prüfungsmodus, Filter, Lernstand)
+  function markup(k){
+    const s=SFX[k], G='LBQ_'+k;
+    const ic='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+    return ''
+    +'<div class="quiz-disclaimer">Die Fragen fragen die Stichpunkte ab. Die falschen Antworten sind thematisch passend gewählt. Die Klausur selbst ist anwendungsorientiert, die Tests ersetzen das Üben der Klausuraufgaben nicht.</div>'
+    +'<div class="quiz-topcat" id="quiz-topcat'+s+'" role="group" aria-label="Teil wählen"></div>'
+    +'<div class="quiz-mode-bar">'
+    +'<button class="quiz-mode-btn active" id="quiz-mode-learn'+s+'" onclick="'+G+'.setMode(\'learn\')">'+ic+'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Lernmodus</button>'
+    +'<button class="quiz-mode-btn" id="quiz-mode-exam'+s+'" onclick="'+G+'.setMode(\'exam\')">'+ic+'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Prüfungsmodus</button>'
+    +'</div>'
+    +'<div id="quiz-learn'+s+'" class="quiz-panel"><div class="quiz-learn-inner" id="quiz-learn-inner'+s+'">'
+    +'<div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress'+s+'" style="width:0%"></div></div>'
+    +'<div class="quiz-meta"><span class="quiz-cat" id="quiz-cat'+s+'"></span><span class="quiz-counter" id="quiz-counter'+s+'"></span><span class="quiz-retry-tag" id="quiz-retry-tag'+s+'"></span>'
+    +'<button class="quiz-bm-btn" id="quiz-bm-btn'+s+'" onclick="'+G+'.toggleBookmark()" title="Frage merken">☆</button></div>'
+    +'<div class="quiz-type-badge" id="quiz-type-badge'+s+'"></div>'
+    +'<div class="quiz-q" id="quiz-q'+s+'"></div>'
+    +'<div class="quiz-img hidden" id="quiz-img'+s+'"></div>'
+    +'<div class="quiz-src" id="quiz-meta'+s+'"></div>'
+    +'<div id="quiz-opts'+s+'"></div>'
+    +'<div class="quiz-exp hidden" id="quiz-exp'+s+'"></div>'
+    +'<div class="quiz-note hidden" id="quiz-note'+s+'"></div>'
+    +'<div class="quiz-actions"><button class="quiz-back-btn hidden" id="quiz-back'+s+'" onclick="'+G+'.back()">← Zurück</button>'
+    +'<button class="quiz-skip-btn" id="quiz-skip'+s+'" onclick="'+G+'.skip()">Überspringen →</button>'
+    +'<button class="quiz-next-btn hidden" id="quiz-next'+s+'" onclick="'+G+'.next()">Weiter →</button></div>'
+    +'<button class="quiz-report-btn" onclick="SHELL.reportQuiz(\''+s+'\')">Fehler in dieser Frage melden</button>'
+    +'</div><div class="quiz-summary hidden" id="quiz-summary'+s+'"></div>'
+    +'<div class="quiz-filter-panel" id="quiz-filter-panel'+s+'"><button class="quiz-filter-toggle" id="quiz-filter-toggle'+s+'" onclick="'+G+'.toggleFilters()">'
+    +'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>'
+    +'<span class="qft-label">Filter</span><span class="qft-status" id="qft-status'+s+'"></span><span class="qft-chevron" id="qft-chevron'+s+'">▼</span></button>'
+    +'<div class="quiz-filter-body" id="quiz-filter-body'+s+'">'
+    +'<div class="quiz-filter-group"><div class="quiz-filter-group-label">Modus</div><div class="quiz-filter-bar-inner">'
+    +'<button class="quiz-filter-btn active" id="quiz-filter-all'+s+'" onclick="'+G+'.setFilter(\'all\')">Alle</button>'
+    +'<button class="quiz-filter-btn" id="quiz-filter-bm'+s+'" onclick="'+G+'.setFilter(\'bookmarked\')">★ Gemerkte</button>'
+    +'<button class="quiz-filter-btn" id="quiz-filter-wrong'+s+'" onclick="'+G+'.setFilter(\'wrong\')">✗ Falsche</button>'
+    +'<button class="quiz-filter-btn" id="quiz-filter-due'+s+'" onclick="'+G+'.setFilter(\'due\')">↻ Fällig</button></div></div>'
+    +'<div class="quiz-filter-group"><div class="quiz-filter-group-label">Teil</div><div class="quiz-cat-bar" id="quiz-cat-bar'+s+'"></div></div>'
+    +'<div class="quiz-filter-footer"><div class="quiz-filter-status" id="quiz-filter-status'+s+'"></div><button class="quiz-shuffle-btn" onclick="'+G+'.reshuffle()">⇄ Mischen</button></div>'
+    +'</div></div>'
+    +'<div class="quiz-tools-row"><button class="quiz-mastery-open-btn" onclick="'+G+'.openMastery()">'
+    +'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="18" rx="1"/><rect x="9" y="8" width="6" height="13" rx="1"/><rect x="16" y="13" width="6" height="8" rx="1"/></svg> Lernstand</button></div>'
+    +'</div>'
+    +'<div id="quiz-exam'+s+'" class="quiz-panel hidden">'
+    +'<div class="quiz-exam-timer-bar hidden" id="quiz-exam-timer-bar'+s+'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="quiz-exam-time'+s+'">45:00</span><span class="qetb-label">verbleibend</span></div>'
+    +'<div id="quiz-exam-questions'+s+'"></div>'
+    +'<div id="quiz-exam-footer'+s+'"><button class="quiz-submit-btn" onclick="'+G+'.submitExam()">Abgeben ✓</button><div class="quiz-exam-warn hidden" id="quiz-exam-warn'+s+'"></div></div>'
+    +'<div class="quiz-result hidden" id="quiz-result'+s+'"></div>'
+    +'</div>';
+  }
+  // Lernstand-Fenster hängt am Seitenende, damit es nicht vom Abschnitt eingeschlossen wird
+  function modal(k){
+    const s=SFX[k], G='LBQ_'+k;
+    return ''
+    +'<div class="quiz-mastery-modal hidden" id="quiz-mastery-modal'+s+'" onclick="if(event.target===this)'+G+'.closeMastery()"><div class="quiz-mastery-modal-box" onclick="event.stopPropagation()">'
+    +'<div class="quiz-mastery-modal-header"><span class="quiz-mastery-title">Lernstand</span><div class="quiz-mastery-modal-actions"><button class="quiz-mastery-reset" onclick="'+G+'.resetMastery()">Zurücksetzen</button><button class="quiz-mastery-close" onclick="'+G+'.closeMastery()" title="Schließen">✕</button></div></div>'
+    +'<div class="quiz-mastery-grid" id="quiz-mastery-grid'+s+'"></div>'
+    +'<div class="quiz-mastery-legend"><span class="qml qml-ok"></span>Richtig&nbsp;<span class="qml qml-err"></span>Falsch&nbsp;<span class="qml qml-un"></span>Noch nicht gesehen</div>'
+    +'<div class="quiz-mastery-cats" id="quiz-mastery-cats'+s+'"></div></div></div>';
   }
   return {
     SETS,
-    init(key){ cur=key; if(!st||st.key!==key) st={key:key,phase:'start',part:'Alle'}; else if(st.phase==='run'&&!st.items) st.phase='start'; render(); },
-    part(p){ st.part=p; render(); },
-    start(){ const part=(st&&st.part)||'Alle'; st={key:cur,part:part,phase:'run',i:0,ans:[],items:build(norm(SETS[cur],part))}; render(); window.scrollTo({top:0}); },
-    pick(k){ if(st.ans[st.i]!=null) return; st.ans[st.i]=k; render(); },
-    next(){ if(st.i+1<st.items.length){ st.i++; render(); window.scrollTo({top:0}); } else { st.phase='end'; const ok=st.ans.filter((a,i)=>a===st.items[i].right).length; if(st.items.length>=SETS[cur].q.length-5) saveBest(cur,Math.round(ok/st.items.length*100)); render(); window.scrollTo({top:0}); } },
-    again(onlyWrong){ const wrong=st.items.filter((it,i)=>st.ans[i]!==it.right).map(it=>({part:it.part,q:it.q,o:[it.o[it.right]].concat(it.o.filter((o,k)=>k!==it.right))})); const part=st.part; st={key:cur,part:part,phase:'run',i:0,ans:[],items:build(wrong)}; render(); window.scrollTo({top:0}); },
-    stop(){ st={key:cur,phase:'start',part:(st&&st.part)||'Alle'}; render(); window.scrollTo({top:0}); }
+    init(key){
+      const host=document.getElementById(VIEW[key]); if(!host) return;
+      if(!quizzes[key]){
+        host.className='lbmc quiz-html quiz-panel-host';
+        host.innerHTML=markup(key);
+        const m=document.createElement('div'); m.innerHTML=modal(key); document.body.appendChild(m.firstChild);
+        const G='LBQ_'+key, n='bvi_lbq_'+key+'_';
+        quizzes[key]=window[G]=makeQuiz({G:G,view:VIEW[key],sfx:SFX[key],minutes:45,topCats:true,shuffle:true,
+          keys:{bm:n+'bm',mastery:n+'mastery',srs:n+'srs',stats:n+'stats',cat:n+'cat'},
+          Q:toQuiz(SETS[key])});
+      }
+      quizzes[key].init();
+    }
   };
 })();

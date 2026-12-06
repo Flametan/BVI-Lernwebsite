@@ -2083,10 +2083,14 @@ const FC = (function(){
   function sizeCard(){
     const outer = document.querySelector('.fc-outer');
     if(!outer) return;
+    // Erst auf 0 setzen, sonst misst scrollHeight nur die zuvor gesetzte (oder per CSS erzwungene) Höhe und die Karte wird nie kleiner
+    const tr = outer.style.transition;
+    outer.style.transition = 'none'; outer.style.minHeight = '0'; outer.style.height = '0px';
     let maxH = 0;
     outer.querySelectorAll('.fc-face').forEach(f => { maxH = Math.max(maxH, f.scrollHeight); });
     const capped = Math.max(Math.min(maxH, Math.floor(window.innerHeight * 0.72)), 180);
     outer.style.height = capped + 'px';
+    void outer.offsetHeight; outer.style.transition = tr;
   }
 
   function setupSwipe(outer){
@@ -6924,14 +6928,14 @@ const SHELL=(function(){
       const kon=v.querySelector('.lb-ktab.on'); if(kon) ctxT.unshift('Konzept: '+kon.textContent.trim());
       if(ctxT.length) extra=(extra?extra+'\n':'')+'Geöffnet: '+ctxT.join(' | ');
       const body='Seite: '+title+(eb?' ('+eb+')':'')+'\nLink: '+location.origin+location.pathname+'?id='+v.id+'\nApp-Version: '+APP_VERSION_ANZEIGE+' ('+APP_VERSION+')'+'\n'+(extra?'\n'+extra+'\n':'')+'\nWas ist falsch oder unklar?\n';
-      const mail='mailto:fabian.flemig@gmx.de?subject='+encodeURIComponent('B VI – Fehler: '+title)+'&body='+encodeURIComponent(body);
+      const mail='mailto:'+(window.BVI_KONTAKT||'')+'?subject='+encodeURIComponent('B VI – Fehler: '+title)+'&body='+encodeURIComponent(body);
       const gh='https://github.com/Flametan/BVI-Lernwebsite/issues/new?labels=fehler&title='+encodeURIComponent('Fehler: '+title)+'&body='+encodeURIComponent(body);
       if(!window.__noMail) REPORT.open(mail,gh);
       return mail;
     },
     reportQuiz(sfx){
       const t=id=>document.getElementById(id+(sfx||''))?.textContent?.trim()||'';
-      return this.report((sfx?'IdF-Quiz ':'')+'Frage '+t('quiz-counter')+' ['+t('quiz-cat')+']:\n'+t('quiz-q'));
+      return this.report((sfx==='-idf'?'IdF-Quiz ':sfx?'Laufbahn-Test ':'')+'Frage '+t('quiz-counter')+' ['+t('quiz-cat')+']:\n'+t('quiz-q'));
     },
     acc(btn){
       const open=btn.getAttribute('aria-expanded')!=='true';
