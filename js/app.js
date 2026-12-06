@@ -6935,7 +6935,7 @@ const SHELL=(function(){
     },
     reportQuiz(sfx){
       const t=id=>document.getElementById(id+(sfx||''))?.textContent?.trim()||'';
-      return this.report((sfx?'IdF-Quiz ':'')+'Frage '+t('quiz-counter')+' ['+t('quiz-cat')+']:\n'+t('quiz-q'));
+      return this.report((sfx==='-idf'?'IdF-Quiz ':sfx?'Laufbahn-Test ':'')+'Frage '+t('quiz-counter')+' ['+t('quiz-cat')+']:\n'+t('quiz-q'));
     },
     acc(btn){
       const open=btn.getAttribute('aria-expanded')!=='true';

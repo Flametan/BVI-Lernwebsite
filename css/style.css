@@ -4647,22 +4647,6 @@ html.lp-lock #m-topbar .tb-game,body:has(.lp-win.focus) #m-topbar .tb-game{displ
 .lbsim-ta:focus{outline:2px solid var(--m-accent);outline-offset:1px;}.lbsim-ta:disabled{opacity:.55;}
 .lbsim-wc{display:block;text-align:right;color:var(--m-muted);}
 .lbsim-go{margin:1rem 0;width:100%;justify-content:center;}
-.lbmc-meta{color:var(--m-muted);font-size:.85rem;margin:.4rem 0 .8rem;}
-.lbmc-parts{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 .6rem;}
-.lbmc-chip{padding:.4rem .8rem;border-radius:999px;border:1.5px solid var(--m-line,rgba(128,128,128,.35));background:var(--m-raised);color:inherit;font:inherit;font-size:.85rem;cursor:pointer;}
-.lbmc-chip.on{background:var(--m-accent);border-color:var(--m-accent);color:var(--m-accent-ink,#fff);}
-.lbmc-q{font-size:1.05rem;font-weight:600;line-height:1.45;margin:.1rem 0 .9rem;}
-.lbmc-opts{display:flex;flex-direction:column;gap:.55rem;}
-.lbmc-o{display:flex;gap:.7rem;align-items:flex-start;text-align:left;width:100%;padding:.7rem .85rem;border-radius:12px;border:1.5px solid var(--m-line,rgba(128,128,128,.35));background:var(--m-raised);color:inherit;font:inherit;line-height:1.4;cursor:pointer;}
-.lbmc-o:not(:disabled):hover{border-color:var(--m-accent);}
-.lbmc-o:disabled{cursor:default;}
-.lbmc-l{flex:0 0 1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--m-card);border:1px solid var(--m-line,rgba(128,128,128,.35));font-weight:700;font-size:.8rem;}
-.lbmc-o.ok{border-color:var(--c-ok,#2e9d5b);background:rgba(46,157,91,.14);}
-.lbmc-o.bad{border-color:var(--c-err,#d4493b);background:rgba(212,73,59,.14);}
-.lbmc-fb{margin:.9rem 0 0;font-weight:600;}.lbmc-fb.ok{color:var(--c-ok,#2e9d5b);}.lbmc-fb.bad{color:var(--c-err,#d4493b);}
-.lbmc-score{font-size:1.2rem;font-weight:700;margin:.2rem 0 .8rem;}
-.lbmc-wh{margin:.8rem 0 .3rem;font-size:1rem;}
-.lbmc-wl{margin:0 0 .6rem;padding-left:1.1rem;}.lbmc-wl li{margin:.45rem 0;line-height:1.4;}
 .lbsim-tr{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem;}.lbsim-t{flex:1;min-width:7.5rem;text-align:center;}.lbsim-t span{display:block;font-size:.75rem;color:var(--m-muted);margin-bottom:.2rem;}
 .lbsim-t div{display:flex;align-items:center;justify-content:center;gap:.5rem;}.lbsim-t b{min-width:1.6rem;font-size:1.3rem;font-variant-numeric:tabular-nums;}
 .lbsim-t button{width:44px;height:44px;border-radius:12px;border:0;background:var(--m-raised);color:inherit;font-size:1.3rem;font-weight:800;cursor:pointer;}
