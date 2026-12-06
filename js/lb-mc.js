@@ -186,7 +186,7 @@ const LBMC=(function(){
       ]
     }
   };
-  const VIEW={ibk:'lbq-ibk',rm:'lbq-rm',kl2:'lbq-kl2'};   // Container direkt im Abschnitt der Laufbahn-Übersicht
+  const VIEW={ibk:'v-lb-ibk-mc',rm:'v-lb-feuak-mc',kl2:'v-lb-vb-mc'};
   const SFX={ibk:'-lbi',rm:'-lbr',kl2:'-lbk'};
   const shuffle=a=>{ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [r[i],r[j]]=[r[j],r[i]]; } return r; };
   const quizzes={};
@@ -245,12 +245,7 @@ const LBMC=(function(){
     +'<div id="quiz-exam-questions'+s+'"></div>'
     +'<div id="quiz-exam-footer'+s+'"><button class="quiz-submit-btn" onclick="'+G+'.submitExam()">Abgeben ✓</button><div class="quiz-exam-warn hidden" id="quiz-exam-warn'+s+'"></div></div>'
     +'<div class="quiz-result hidden" id="quiz-result'+s+'"></div>'
-    +'</div>';
-  }
-  // Lernstand-Fenster hängt am Seitenende, damit es nicht vom Abschnitt eingeschlossen wird
-  function modal(k){
-    const s=SFX[k], G='LBQ_'+k;
-    return ''
+    +'</div>'
     +'<div class="quiz-mastery-modal hidden" id="quiz-mastery-modal'+s+'" onclick="if(event.target===this)'+G+'.closeMastery()"><div class="quiz-mastery-modal-box" onclick="event.stopPropagation()">'
     +'<div class="quiz-mastery-modal-header"><span class="quiz-mastery-title">Lernstand</span><div class="quiz-mastery-modal-actions"><button class="quiz-mastery-reset" onclick="'+G+'.resetMastery()">Zurücksetzen</button><button class="quiz-mastery-close" onclick="'+G+'.closeMastery()" title="Schließen">✕</button></div></div>'
     +'<div class="quiz-mastery-grid" id="quiz-mastery-grid'+s+'"></div>'
@@ -260,11 +255,11 @@ const LBMC=(function(){
   return {
     SETS,
     init(key){
-      const host=document.getElementById(VIEW[key]); if(!host) return;
+      const v=document.getElementById(VIEW[key]); if(!v) return;
       if(!quizzes[key]){
-        host.className='lbmc quiz-html quiz-panel-host';
+        const host=v.querySelector('.lbmc'); if(!host) return;
+        host.className='lbmc quiz-html';
         host.innerHTML=markup(key);
-        const m=document.createElement('div'); m.innerHTML=modal(key); document.body.appendChild(m.firstChild);
         const G='LBQ_'+key, n='bvi_lbq_'+key+'_';
         quizzes[key]=window[G]=makeQuiz({G:G,view:VIEW[key],sfx:SFX[key],minutes:45,topCats:true,shuffle:true,
           keys:{bm:n+'bm',mastery:n+'mastery',srs:n+'srs',stats:n+'stats',cat:n+'cat'},
