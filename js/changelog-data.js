@@ -1,7 +1,7 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
     {v:'3.3.11',ts:'2026-12-06T10:00',items:[
-      'Eingrenzungen und Antworten Modul 3.3 sowie Klausurbesprechung Recht 11.11.2026: Zu jeder Frage stehen jetzt die nötigsten Begriffe als Stichpunkte, bei Modul 3.3 vor dem Fließtext, bei der Klausurbesprechung als Zeile „Stichworte“ unter der Frage.'
+      'Eingrenzungen und Antworten Modul 3.3 sowie Klausurbesprechung Recht 11.11.2026: Zu jeder Frage stehen jetzt die nötigsten Begriffe als Stichpunkte, bei Modul 3.3 ausführlich genug, um allein damit zu lernen (vor dem Fließtext), bei der Klausurbesprechung als Zeile „Stichworte“ unter der Frage.'
     ]},
     {v:'3.3.10',ts:'2026-12-05T10:00',items:[
       'Aufräumen: Nicht mehr genutzte Bilder des alten Lernskripts wurden entfernt. Die App lädt dadurch weniger Daten.'
