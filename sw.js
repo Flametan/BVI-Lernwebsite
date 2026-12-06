@@ -38,6 +38,7 @@ const CORE = [
 // Rest: Spiele, Simulationen, Bibliotheken und Bilder – wird nach dem Start im Hintergrund abgelegt (Nachricht WARM) oder beim ersten Aufruf
 const REST = [
   './js/laufbahn-data.js',
+  './js/lb-mc.js',
   './js/scenarios.js',
   './js/fallbearbeitung.js',
   './js/lernskript.js',
