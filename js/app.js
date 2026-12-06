@@ -2088,7 +2088,9 @@ const FC = (function(){
     outer.style.transition = 'none'; outer.style.minHeight = '0'; outer.style.height = '0px';
     let maxH = 0;
     outer.querySelectorAll('.fc-face').forEach(f => { maxH = Math.max(maxH, f.scrollHeight); });
-    const capped = Math.max(Math.min(maxH, Math.floor(window.innerHeight * 0.72)), 180);
+    // Mindesthöhe, damit es wie eine Karteikarte aussieht (etwa 3:2 zur Breite), aber nie höher als der halbe Bildschirm
+    const minCard = Math.min(Math.round(outer.clientWidth * 0.62), Math.floor(window.innerHeight * 0.5), 380);
+    const capped = Math.max(Math.min(maxH, Math.floor(window.innerHeight * 0.72)), Math.max(minCard, 240));
     outer.style.height = capped + 'px';
     void outer.offsetHeight; outer.style.transition = tr;
   }
