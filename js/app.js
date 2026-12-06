@@ -2083,10 +2083,14 @@ const FC = (function(){
   function sizeCard(){
     const outer = document.querySelector('.fc-outer');
     if(!outer) return;
+    // Erst auf 0 setzen, sonst misst scrollHeight nur die zuvor gesetzte (oder per CSS erzwungene) Höhe und die Karte wird nie kleiner
+    const tr = outer.style.transition;
+    outer.style.transition = 'none'; outer.style.minHeight = '0'; outer.style.height = '0px';
     let maxH = 0;
     outer.querySelectorAll('.fc-face').forEach(f => { maxH = Math.max(maxH, f.scrollHeight); });
     const capped = Math.max(Math.min(maxH, Math.floor(window.innerHeight * 0.72)), 180);
     outer.style.height = capped + 'px';
+    void outer.offsetHeight; outer.style.transition = tr;
   }
 
   function setupSwipe(outer){
