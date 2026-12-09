@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.12',ts:'2026-12-09T10:00',items:[
+      'Laufbahnprüfung: Das Passwort ist entfallen. Der Bereich öffnet direkt mit der Übersicht, die Passwortabfrage und die Schaltfläche „Bereich wieder sperren“ gibt es nicht mehr.'
+    ]},
     {v:'3.3.11',ts:'2026-12-06T10:00',items:[
       'Lernkarten: Kurze Karten haben jetzt eine Mindesthöhe (etwa 3:2 zur Breite, höchstens die Hälfte des Bildschirms) und sehen dadurch wie Karteikarten aus. Längere Karten wachsen wie bisher mit dem Inhalt.',
       'Laufbahnprüfung, Multiple-Choice-Test Klausur 2: Der VB-Teil wurde neu aufgebaut. Statt Baustoff- und Bauteilwissen stehen jetzt Szenarien im Mittelpunkt: Zu einem Konzeptmangel (zum Beispiel Hydrant zu weit entfernt, Zufahrt zu schmal, BMA nicht aufgeschaltet) wählst du das Problem aus Feuerwehrsicht samt Lösung. Dazu Fragen zum Prüfraster 7 + 2 und zur Zuordnung eines Mangels zum Prüfpunkt. Nur wenige Eckwerte mit Feuerwehrbezug sind geblieben.',
