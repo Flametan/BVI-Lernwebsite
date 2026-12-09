@@ -1502,7 +1502,7 @@ const OVL=(function(){
     'search-overlay':()=>SEARCH.close(), 'shortcuts-overlay':()=>document.getElementById('shortcuts-overlay').classList.add('hidden'),
     'pomodoro-overlay':()=>POMO.close(), 'onboarding-overlay':()=>ONBOARD.close(),
     'quiz-mastery-modal':()=>QUIZ.closeMastery(), 'quiz-mastery-modal-idf':()=>IDFQ.closeMastery(),
-    'notes-overlay':()=>NOTES.close(), 'changelog-modal':()=>CHANGELOG.close(), 'lb-field':()=>LB.closeModal()
+    'notes-overlay':()=>NOTES.close(), 'changelog-modal':()=>CHANGELOG.close()
   };
   const order=[], opener={}; let skip=0;
   const el=id=>document.getElementById(id);
@@ -6247,7 +6247,7 @@ const SHELL=(function(){
   ];
   const EXAMS=[
     ['Laufbahnprüfung',[
-      ['v-lb-start','Laufbahnprüfung','IBK, VAk, FeuAK und IdF: Klausuren, Eingrenzungen und Altklausuren mit Musterlösungen · Passwort nötig','doc',true],
+      ['v-lb-start','Laufbahnprüfung','IBK, VAk, FeuAK und IdF: Klausuren, Eingrenzungen und Altklausuren mit Musterlösungen','doc',true],
       ['v-laufbahn-2026','Laufbahnklausuren Juni 2026','Recht, Management, Stabsarbeit, Vorbeugender Brandschutz · Musterlösungen','doc'],
       ['v-laufbahn-2023','Laufbahnklausuren Dez 2023','Führungsvorgang, Recht, Management, Heyrothsberge · Musterlösungen','doc']]],
     ['IdF Münster',[

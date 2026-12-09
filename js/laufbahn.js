@@ -1,112 +1,12 @@
 /* ======================================================================
-   LAUFBAHN – gesperrter Prüfungsbereich (IBK-Klausuren, VB-Übungsklausur)
-   Hinweis: Das Passwort ist nur eine Sperre im Browser (Spoilerschutz), kein echter Zugriffsschutz.
-   Der Prüfwert steht im Code; der Seitentext ist öffentlich.
+   LAUFBAHN – Prüfungsbereich (IBK-Klausuren, VB-Übungsklausur), nur im Master-Jahrgang
 ====================================================================== */
 const LB=(function(){
-  const HASH='1333yoxa8fz', SKEY='bvi_lb_ok', VKEY='bvi_lb_vb';
+  const VKEY='bvi_lb_vb';
   let shown=false;
 
-  function hash(s){
-    let a=0xdeadbeef,b=0x41c6ce57;
-    for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,2654435761); b=Math.imul(b^c,1597334677); }
-    a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);
-    b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
-    return (4294967296*(2097151&b)+(a>>>0)).toString(36);
-  }
   const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const $=id=>document.getElementById(id);
-  function ok(){ try{ return sessionStorage.getItem(SKEY)==='1'; }catch(e){ return false; } }
-
-  /* ── Passwortfeld: Punkte werden nacheinander zu Buchstaben (und zurück); ein Feld, mehrere Orte (Sperrseite, Prüfungsliste) ── */
-  const wrapOf=el=>el&&el.closest('.lb-form');
-  function mask(inp){
-    const f=wrapOf(inp), m=f&&f.querySelector('.lb-mask'); if(!m) return;
-    const er=f.querySelector('.lb-err-t'); if(er) er.hidden=true; inp.removeAttribute('aria-invalid');
-    const v=inp.value, on=m.classList.contains('show');
-    while(m.children.length>v.length) m.removeChild(m.lastChild);
-    for(let i=0;i<v.length;i++){
-      let el=m.children[i];
-      if(!el){ el=document.createElement('i'); el.style.setProperty('--i',i); el.innerHTML='<b class="d">•</b><b class="c"></b>'; m.appendChild(el); if(on) el.classList.add('rv'); }
-      el.lastChild.textContent=v[i];
-    }
-  }
-  function toggle(btn){
-    const f=wrapOf(btn), m=f.querySelector('.lb-mask'), inp=f.querySelector('.lb-input');
-    const on=!m.classList.contains('show');
-    m.classList.toggle('show',on);
-    btn.setAttribute('aria-pressed',on?'true':'false'); btn.setAttribute('aria-label',on?'Passwort verbergen':'Passwort anzeigen'); btn.classList.toggle('on',on);
-    const items=[...m.children], n=items.length;
-    items.forEach((el,i)=>{ el.style.setProperty('--i',on?i:(n-1-i)); el.classList.toggle('rv',on); });   // beim Verbergen von hinten nach vorn
-    inp.focus();
-  }
-  function submit(e){
-    if(e) e.preventDefault();
-    const f=wrapOf(e&&e.target), inp=f.querySelector('.lb-input'), err=f.querySelector('.lb-err-t'), wrap=f.querySelector('.lb-pwrap');
-    if(hash(inp.value.trim().toLowerCase())===HASH){
-      try{ sessionStorage.setItem(SKEY,'1'); }catch(x){}
-      err.hidden=true; inp.value=''; mask(inp);
-      if(f.dataset.go){ closeModal(); if(typeof SHELL!=='undefined'&&SHELL.renderExam) SHELL.renderExam(); NAV.go('v-lb-start','Laufbahnprüfung'); }
-      else render();
-    } else {
-      err.hidden=false; inp.setAttribute('aria-invalid','true');
-      wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
-    }
-    return false;
-  }
-  // Prüfungsliste: Antippen der gesperrten Zeile öffnet nur ein Passwortfeld, das wie die Suche aus dem Knopf herauswächst.
-  // Falsch: rotes Wackeln. Richtig: grüner Haken, dann geht es auf die Laufbahn-Seite.
-  let lastFocus=null, okTimer=0;
-  const reduce=()=>window.matchMedia&&false;
-  function closeModal(){
-    const o=$('lb-field'); if(!o||o.classList.contains('hidden')) return;
-    clearTimeout(okTimer); o.classList.add('hidden');
-    const f=lastFocus; lastFocus=null; if(f&&f.focus) f.focus({preventScroll:true});
-  }
-  function ask(btn){
-    if(ok()){ NAV.go('v-lb-start','Laufbahnprüfung'); return; }
-    const o=$('lb-field'), inp=$('lb-field-input'); if(!o||!inp) return;
-    const box=o.querySelector('.search-box');
-    box.classList.remove('lbf-bad','lbf-ok'); inp.value=''; inp.readOnly=false; inp.removeAttribute('aria-invalid');
-    lastFocus=btn||document.activeElement;
-    anchor=btn&&btn.getBoundingClientRect?btn:null;
-    o.classList.remove('hidden');
-    place();
-    if(typeof SEARCH!=='undefined'&&SEARCH.expand) SEARCH.expand(box,btn);
-    setTimeout(()=>{ inp.focus({preventScroll:true}); place(); },30);
-  }
-  // Das Feld liegt genau über der angetippten Zeile (nicht oben an der Seite); bei geöffneter Tastatur wandert es in den sichtbaren Bereich
-  let anchor=null;
-  function place(){
-    const o=$('lb-field'); if(!o||o.classList.contains('hidden')) return;
-    const box=o.querySelector('.search-box');
-    if(!anchor||!anchor.isConnected){ o.classList.remove('lbf-at'); box.style.cssText=''; return; }
-    o.classList.add('lbf-at');
-    const r=anchor.getBoundingClientRect(), vv=window.visualViewport, vw=vv?vv.width:window.innerWidth, vh=vv?vv.height:window.innerHeight, vt=vv?vv.offsetTop:0, vl=vv?vv.offsetLeft:0;
-    const w=Math.min(Math.max(r.width,Math.min(300,vw-24)),Math.min(720,vw-24)), h=box.offsetHeight||58;
-    const left=Math.max(vl+12,Math.min(vl+vw-w-12,r.left+(r.width-w)/2));
-    const top=Math.max(vt+8,Math.min(vt+vh-h-8,r.top+(r.height-h)/2));
-    box.style.width=w+'px'; box.style.left=left+'px'; box.style.top=top+'px';
-  }
-  if(window.visualViewport){ visualViewport.addEventListener('resize',place); visualViewport.addEventListener('scroll',place); }
-  window.addEventListener('resize',place);
-  function fieldTyped(inp){ const box=inp.closest('.search-box'); if(box) box.classList.remove('lbf-bad'); inp.removeAttribute('aria-invalid'); }
-  function fieldSubmit(e){
-    if(e) e.preventDefault();
-    const inp=$('lb-field-input'), box=inp.closest('.search-box');
-    if(inp.readOnly) return false;
-    if(hash(inp.value.trim().toLowerCase())===HASH){
-      try{ sessionStorage.setItem(SKEY,'1'); }catch(x){}
-      box.classList.remove('lbf-bad'); box.classList.add('lbf-ok'); inp.readOnly=true; inp.blur();
-      okTimer=setTimeout(()=>{ closeModal(); if(typeof SHELL!=='undefined'&&SHELL.renderExam) SHELL.renderExam(); NAV.go('v-lb-start','Laufbahnprüfung'); },reduce()?250:800);
-    } else {
-      inp.setAttribute('aria-invalid','true');
-      box.classList.remove('lbf-bad'); void box.offsetWidth; box.classList.add('lbf-bad');
-    }
-    return false;
-  }
-  const EYE='<svg class="lb-eye-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="lb-slash" d="M3 3l18 18"/></svg>';
-  function lock(){ try{ sessionStorage.removeItem(SKEY); }catch(e){} render(); }
 
 
   /* Altklausuren 2026 und 2023: aus dem Fach-Hub nur der passende Abschnitt */
@@ -136,10 +36,9 @@ const LB=(function(){
     if(!open){ btn.setAttribute('aria-expanded','true'); if(btn.nextElementSibling) btn.nextElementSibling.hidden=false; }
   }
   function render(){
-    const g=$('lb-gate'), h=$('lb-hub'); if(!g||!h) return;
-    const open=ok(); g.hidden=open; h.hidden=!open;
-    if(open){ h.classList.remove('lb-in'); void h.offsetWidth; h.classList.add('lb-in'); let sv=null; try{ sv=sessionStorage.getItem(FK); }catch(e){} const b=sv&&h.querySelector('.lb-fh[data-f="'+sv+'"]'); if(b&&b.getAttribute('aria-expanded')!=='true') fach(b); }
-    else setTimeout(()=>{ const i=$('lb-pw'); if(i&&document.getElementById('v-lb-start').classList.contains('active')) i.focus({preventScroll:true}); },60);
+    const h=$('lb-hub'); if(!h) return;
+    h.hidden=false;
+    h.classList.remove('lb-in'); void h.offsetWidth; h.classList.add('lb-in'); let sv=null; try{ sv=sessionStorage.getItem(FK); }catch(e){} const b=sv&&h.querySelector('.lb-fh[data-f="'+sv+'"]'); if(b&&b.getAttribute('aria-expanded')!=='true') fach(b);
   }
 
   /* ── VB-Übungsklausur: Brandschutzkonzept lesen, zu mindestens 5 Punkten Stellung nehmen ── */
@@ -323,7 +222,7 @@ const LB=(function(){
 
 
   return {
-    fach, alt, altAll, ok, submit, toggle, typed:mask, lock, render, ask, closeModal, fieldSubmit, fieldTyped,
+    fach, alt, altAll, render,
     onShow(id){
       if(id==='v-lb-start'){ if(!shown){ shown=true; } render(); }
       if(ALTP.includes(id)) altApply(id); else if(ALT) ALT=null;
@@ -331,8 +230,8 @@ const LB=(function(){
       const mc={'v-lb-ibk-mc':'ibk','v-lb-feuak-mc':'rm','v-lb-vb-mc':'kl2'}[id];
       if(mc){ const go=()=>LBMC.init(mc); if(typeof LBMC!=='undefined') go(); else LAZY.script('js/lb-mc.js').then(go).catch(()=>TOAST.show('Der Test konnte nicht geladen werden. Bitte Verbindung prüfen.',{type:'info'})); }
     },
-    // Laufbahn gibt es nur im Master-Jahrgang; ohne Passwort geht es zur Sperrseite
-    guard(id){ if(!/^v-lb-/.test(id)) return id; if(typeof JG!=='undefined'&&!JG.isMaster()) return 'v-pruefung'; return /^v-lb-(ibk|vb|vak|feuak)/.test(id)&&!ok()?'v-lb-start':id; },
+    // Laufbahn gibt es nur im Master-Jahrgang
+    guard(id){ if(!/^v-lb-/.test(id)) return id; if(typeof JG!=='undefined'&&!JG.isMaster()) return 'v-pruefung'; return id; },
     vbmode(m){ st.mode=m; st.psel=null; save(); vbRender(); },
     vbtog(pid,i){ const k=K(), key=k.id+':'+pid+':'+i; if(st.mk[key]) delete st.mk[key]; else st.mk[key]=1; save(); const y=window.scrollY; vbRender(); window.scrollTo(0,y); },
     vbspot(id){ st.psel=st.psel===id?null:id; save(); const y=window.scrollY; vbRender(); window.scrollTo(0,y); },
