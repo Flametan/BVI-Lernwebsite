@@ -1,7 +1,7 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
     {v:'3.3.12',ts:'2026-12-09T10:00',items:[
-      'Laufbahnprüfung: Das Passwort ist entfallen. Der Bereich öffnet direkt mit der Übersicht, die Passwortabfrage und die Schaltfläche „Bereich wieder sperren“ gibt es nicht mehr.'
+      'Laufbahnprüfung: Das Passwort ist entfallen. Der Bereich öffnet direkt mit der Übersicht, die Passwortabfrage und die Schaltfläche „Bereich wieder sperren“ gibt es nicht mehr. Korrektur: Die Prüfungsliste blieb nach dem Entfernen am Handy leer, sie zeigt wieder alle Einträge.'
     ]},
     {v:'3.3.11',ts:'2026-12-06T10:00',items:[
       'Lernkarten: Kurze Karten haben jetzt eine Mindesthöhe (etwa 3:2 zur Breite, höchstens die Hälfte des Bildschirms) und sehen dadurch wie Karteikarten aus. Längere Karten wachsen wie bisher mit dem Inhalt.',

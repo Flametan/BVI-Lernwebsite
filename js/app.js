@@ -6696,7 +6696,7 @@ const SHELL=(function(){
     const jd=JG.data(), weg=new Set(jd.pr.weg), edit=typeof JGUI!=='undefined'&&JGUI.isEditing()&&!JG.isMaster();
     const rel=id=>JG.rel(id), star=id=>`<span class="jg-st${rel(id)?' on':''}" aria-hidden="true">★</span>`;
     // Im Bearbeiten-Modus schaltet das Antippen einer Prüfung ihre Klausurrelevanz um; sonst öffnet es sie
-    const card=([id,t1,t2,k])=>row({ic:ic(k),t1,t2:id==='v-vak-altklausur'&&dueQ?`${t2} · ${dueQ} zur Wiederholung fällig`:id==='v-idf-altklausur'&&dueI?`${t2} · ${dueI} zur Wiederholung fällig`:t2,on:edit?`JGUI.setRel('${id}')`:(id==='v-lb-start'&&typeof LB!=='undefined'?'LB.ask(this)':goJs(id,t1)),right:edit?star(id):(id==='v-lb-start'&&typeof LB!=='undefined'&&!LB.ok()?'<svg class="lb-row-lock" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="gesperrt"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':'')});
+    const card=([id,t1,t2,k])=>row({ic:ic(k),t1,t2:id==='v-vak-altklausur'&&dueQ?`${t2} · ${dueQ} zur Wiederholung fällig`:id==='v-idf-altklausur'&&dueI?`${t2} · ${dueI} zur Wiederholung fällig`:t2,on:edit?`JGUI.setRel('${id}')`:goJs(id,t1),right:edit?star(id):''});
     const own=p=>row({ic:ic('doc'),t1:esc(p.titel),t2:p.fragen.length+' Fragen · eigene Prüfung',on:edit?`JGUI.setRel('${p.id}')`:`JGUI.openExam('${p.id}')`,right:edit?star(p.id):''});
     const del=id=>edit?`<button type="button" class="jg-x" aria-label="Prüfung entfernen" onclick="JGUI.delExam('${id}')">✕</button>`:'';
     const master=JG.isMaster();
@@ -6707,7 +6707,7 @@ const SHELL=(function(){
     const mods=EXAMS.map(([name,items],si)=>{
       const key=JG.TABS[si][0], short=JG.TABS[si][2];
       const vis=items.filter(x=>!weg.has(x[0])&&!(x[0]==='v-lb-start'&&!JG.isMaster())), adds=jd.pr.hinzu.filter(p=>p.tab===key&&!p.seite);
-      const ent=[...vis.map(x=>({id:x[0],row:rw(x[0],card(x)),imp:()=>card([x[0],x[1],short+' · '+x[2],x[3]]),f:{t1:x[1],t2:x[0]==='v-vak-altklausur'&&dueQ?`${x[2]} · ${dueQ} zur Wiederholung fällig`:x[0]==='v-idf-altklausur'&&dueI?`${x[2]} · ${dueI} zur Wiederholung fällig`:x[2],on:x[0]==='v-lb-start'&&typeof LB!=='undefined'?'LB.ask(this)':goJs(x[0],x[1]),lock:x[0]==='v-lb-start'&&typeof LB!=='undefined'&&!LB.ok()}})),...adds.map(p=>({id:p.id,row:rw(p.id,own(p)),imp:null,own:p}))];
+      const ent=[...vis.map(x=>({id:x[0],row:rw(x[0],card(x)),imp:()=>card([x[0],x[1],short+' · '+x[2],x[3]]),f:{t1:x[1],t2:x[0]==='v-vak-altklausur'&&dueQ?`${x[2]} · ${dueQ} zur Wiederholung fällig`:x[0]==='v-idf-altklausur'&&dueI?`${x[2]} · ${dueI} zur Wiederholung fällig`:x[2],on:goJs(x[0],x[1])}})),...adds.map(p=>({id:p.id,row:rw(p.id,own(p)),imp:null,own:p}))];
       return {key,name,short,ent};
     });
     const sec=m=>`<div class="m-col"><div class="m-sec jg-sh">${esc(m.name)}</div><div class="m-list">${m.ent.map(e=>e.row).join('')||'<div class="jg-none">Keine Prüfungen</div>'}</div></div>`;
