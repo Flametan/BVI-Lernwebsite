@@ -83,18 +83,13 @@ const LS=(function(){
     win=document.createElement('div'); win.className='lp-win on ls-win'; win.setAttribute('role','dialog'); win.setAttribute('aria-label','Lernskript');
     win.innerHTML='<div class="lp-wh"><button type="button" class="lp-wb-back" aria-label="Zurück zum Kapitel" onclick="NAV.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><div class="lp-wt"><span class="lp-eb"></span><b></b></div>'
       +'<button type="button" class="ls-jump" onclick="LS.sheet()" aria-label="Springen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Springen</span></button>'
-      +'<div class="m-tb-actions"><button type="button" class="lp-bm" aria-label="Lesezeichen setzen" onclick="SHELL.bookmark()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'
-      +'<button type="button" class="lp-nt" aria-label="Notiz zu dieser Seite" onclick="NOTES.toggle()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div>'
       +(typeof ACCOUNT!=='undefined'?ACCOUNT.btnHtml('m-tb-search lp-acc'):'')+'</div>'
       +'<div class="lp-bar"><i></i></div><div class="lp-wbody"><h2 class="lp-h"></h2><article class="ls-art"></article><i class="ls-end" aria-hidden="true"></i></div><nav class="lp-pg"></nav>';
     v.appendChild(win); v.classList.add('lp-open');
     document.documentElement.classList.add('lp-lock');
-    const syncBtn=()=>{ if(!win) return; win.querySelector('.lp-bm').classList.toggle('fab-active',!!document.getElementById('m-bm')?.classList.contains('fab-active')); win.querySelector('.lp-nt').classList.toggle('fab-active',!!document.getElementById('m-note')?.classList.contains('fab-active')); };
-    const mo=new MutationObserver(syncBtn); ['m-bm','m-note'].forEach(i=>{ const e=document.getElementById(i); if(e) mo.observe(e,{attributes:true,attributeFilter:['class']}); });
-    win._mo=mo; syncBtn();
   }
   /* Fenster nie stehen lassen, wenn man die Seite verlässt (sonst bliebe die Sperre und die durchsichtige Kopfleiste) */
-  new MutationObserver(()=>{ const v=document.getElementById('v-ls'); if(win&&v&&!v.classList.contains('active')){ win._mo&&win._mo.disconnect(); closeWin(); } }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{ const v=document.getElementById('v-ls'); if(win&&v&&!v.classList.contains('active')){ closeWin(); } }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('resize',()=>requestAnimationFrame(place));
 
   /* ── Seite v-ls ── */
