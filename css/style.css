@@ -5296,9 +5296,9 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 /* Leseansicht: Fenster wie bei den Lernseiten (.lp-win), hier nur die Abweichungen */
 .ls-win .lp-bar{display:block;}
 .ls-win .ls-jump{margin-left:auto;}
-@media(max-width:700px){.ls-win .ls-jump{min-height:42px;background:var(--m-card);}}
+@media(max-width:700px){.ls-win .ls-jump{width:42px;height:42px;min-height:42px;padding:0;justify-content:center;background:var(--m-card);}.ls-win .ls-jump span{display:none;}.ls-win .lp-eb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}}
 /* Fließtext nicht über die ganze Fensterbreite ziehen (am PC sonst über 1.000 px pro Zeile) */
-@media(min-width:1100px){.ls-win .ls-art{max-width:960px;}.ls-win .ls-jump{margin-right:108px;}}
+@media(min-width:1100px){.ls-win .ls-art{max-width:960px;}.ls-win .ls-jump{margin-left:16px;margin-right:auto;}.ls-win .lp-wt{flex:0 1 auto;}}
 #v-ls.ls-reading .page-hero{display:none;}
 .ls-rh{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
 .ls-rt{display:flex;align-items:center;justify-content:space-between;gap:10px;}
