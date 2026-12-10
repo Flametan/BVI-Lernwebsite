@@ -70,11 +70,31 @@ const LS=(function(){
     if(NAV.swap&&k==='r'){ NAV.swap('v-ls',label(k,d,c,i),{k,d,c,i}); render(); window.scrollTo(0,0); const v=$('v-ls'); if(v) v.scrollTop=0; }
     else NAV.replace('v-ls',label(k,d,c,i),{k,d,c,i});
   }
-  /* Leiste sitzt genau auf der Oberkante der Tab-Leiste (deren Höhe ist nicht überall 62 px) */
+  /* Lesefenster wie bei den Lernseiten (.lp-win): links/Breite wie die Seite, unten bis zur Tab-Leiste (nur wenn sichtbar) */
+  let win=null;
   function place(){
-    const v=$('v-ls'), tb=document.getElementById('m-tabbar'); if(!v) return;
-    if(tb&&tb.offsetHeight) v.style.setProperty('--ls-tb',(Math.ceil(Math.max(tb.offsetHeight,window.innerHeight-tb.getBoundingClientRect().top))-1)+'px'); else v.style.removeProperty('--ls-tb');
+    const v=$('v-ls'); if(!v||!win) return;
+    const r=v.getBoundingClientRect(); win.style.setProperty('--lp-l',Math.max(0,r.left)+'px'); win.style.setProperty('--lp-w',r.width+'px');
+    const tb=document.getElementById('m-tabbar');
+    if(tb&&tb.offsetHeight) win.style.setProperty('--lp-tb',(Math.ceil(Math.max(tb.offsetHeight,window.innerHeight-tb.getBoundingClientRect().top))-1)+'px'); else win.style.removeProperty('--lp-tb');
   }
+  function closeWin(){ if(win){ win.remove(); win=null; } document.documentElement.classList.remove('lp-lock'); $('v-ls')?.classList.remove('lp-open'); }
+  function buildWin(v){
+    win=document.createElement('div'); win.className='lp-win on ls-win'; win.setAttribute('role','dialog'); win.setAttribute('aria-label','Lernskript');
+    win.innerHTML='<div class="lp-wh"><button type="button" class="lp-wb-back" aria-label="Zurück zum Kapitel" onclick="NAV.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button><div class="lp-wt"><span class="lp-eb"></span><b></b></div>'
+      +'<button type="button" class="ls-jump" onclick="LS.sheet()" aria-label="Springen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Springen</span></button>'
+      +'<div class="m-tb-actions"><button type="button" class="lp-bm" aria-label="Lesezeichen setzen" onclick="SHELL.bookmark()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'
+      +'<button type="button" class="lp-nt" aria-label="Notiz zu dieser Seite" onclick="NOTES.toggle()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div>'
+      +(typeof ACCOUNT!=='undefined'?ACCOUNT.btnHtml('m-tb-search lp-acc'):'')+'</div>'
+      +'<div class="lp-bar"><i></i></div><div class="lp-wbody"><h2 class="lp-h"></h2><article class="ls-art"></article><i class="ls-end" aria-hidden="true"></i></div><nav class="lp-pg"></nav>';
+    v.appendChild(win); v.classList.add('lp-open');
+    document.documentElement.classList.add('lp-lock');
+    const syncBtn=()=>{ if(!win) return; win.querySelector('.lp-bm').classList.toggle('fab-active',!!document.getElementById('m-bm')?.classList.contains('fab-active')); win.querySelector('.lp-nt').classList.toggle('fab-active',!!document.getElementById('m-note')?.classList.contains('fab-active')); };
+    const mo=new MutationObserver(syncBtn); ['m-bm','m-note'].forEach(i=>{ const e=document.getElementById(i); if(e) mo.observe(e,{attributes:true,attributeFilter:['class']}); });
+    win._mo=mo; syncBtn();
+  }
+  /* Fenster nie stehen lassen, wenn man die Seite verlässt (sonst bliebe die Sperre und die durchsichtige Kopfleiste) */
+  new MutationObserver(()=>{ const v=document.getElementById('v-ls'); if(win&&v&&!v.classList.contains('active')){ win._mo&&win._mo.disconnect(); closeWin(); } }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('resize',()=>requestAnimationFrame(place));
 
   /* ── Seite v-ls ── */
@@ -85,28 +105,36 @@ const LS=(function(){
     closeSheet(); if(_io){ _io.disconnect(); _io=null; }
     const v=$('v-ls'), body=$('ls-body'); if(!v||!body) return;
     const top=NAV.top&&NAV.top(), r=top&&top.r;
-    if(!r||!data()[r.d]?.[r.c]){ v.classList.remove('ls-reading'); hero('Prüfung','Lernskript','Das Lernskript zum Lesen am Handy.'); body.innerHTML=`<div class="ls-home">${homeHtml()}</div>`; return; }
+    if(!r||!data()[r.d]?.[r.c]){ closeWin(); v.classList.remove('ls-reading'); hero('Prüfung','Lernskript','Das Lernskript zum Lesen am Handy.'); body.innerHTML=`<div class="ls-home">${homeHtml()}</div>`; return; }
     const D=data()[r.d], ch=D[r.c];
     if(r.k==='c'){
-      v.classList.remove('ls-reading');
+      closeWin(); v.classList.remove('ls-reading');
       hero(DOC[r.d].eb+' · Kapitel '+ch.n,ch.t,ch.s);
       const first=r.d==='ch'?ch.secs.findIndex((s,i)=>!isRead(r.d,r.c,i)):0, st=first<0?0:first;
       body.innerHTML=`<button type="button" class="btn ls-start" onclick="LS.go('r','${r.d}',${r.c},${st})">${r.d==='ch'&&nRead(r.d,r.c)?'Weiterlesen':'Lesen beginnen'}</button><div class="ls-secs">${ch.secs.map((s,i)=>`<button type="button" class="ls-sec${isRead(r.d,r.c,i)?' done':''}" onclick="LS.go('r','${r.d}',${r.c},${i})"><span class="ls-sno">${esc(s.no)}</span><span class="ls-st">${esc(s.t)}</span><span class="ls-ck" aria-label="gelesen">${isRead(r.d,r.c,i)?'✓':'›'}</span></button>`).join('')}</div>`;
       return;
     }
     const s=ch.secs[r.i]; if(!s){ swap('c',r.d,r.c,0); return; }
-    v.classList.add('ls-reading'); place(); requestAnimationFrame(place);
+    v.classList.add('ls-reading');
     jset(KL,{d:r.d,c:r.c,i:r.i});
     const n=ch.secs.length, pct=Math.round((r.i+1)/n*100);
     const prev=nbr(r,-1), next=nbr(r,1);
     // gleiche Leiste wie auf den Lernseiten (IBK & Co.): Vorheriges/Nächstes mit Titel, am PC mit Pfeiltasten-Hinweis
     const nb=(p,fwd)=>{ const t=p?D[p[0]].secs[p[1]].t:'', pre=fwd?'Nächster Abschnitt ›':'‹ Vorheriger Abschnitt';
       return `<button type="button" class="${fwd?'lp-next':'lp-prev'}${p?'':' dis'}" ${p?`onclick="LS.step(${p[0]},${p[1]},${fwd?1:0})"`:'disabled'} aria-label="${fwd?'Nächster Abschnitt':'Vorheriger Abschnitt'}${t?': '+esc(t):''}"><span class="lp-pl">${pre}</span><b class="lp-pt">${esc(t)}</b><kbd class="lp-key" aria-hidden="true">${fwd?'→':'←'}</kbd></button>`; };
-    body.innerHTML=`<div class="ls-rh"><div class="ls-rt"><span class="ls-meta">${esc(chLabel(r.d,r.c))} · Abschnitt ${r.i+1} von ${n}</span><button type="button" class="ls-jump" onclick="LS.sheet()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Springen</button></div><i class="ls-bar"><i style="width:${pct}%"></i></i><h2 class="ls-h">${esc(s.no)} ${esc(s.t)}</h2></div><article class="ls-art">${s.h}</article><i class="ls-end" aria-hidden="true"></i><nav class="lp-pg ls-pg">${nb(prev,0)}${nb(next,1)}</nav><p class="ls-hint">Zum Blättern nach links oder rechts wischen</p>`;
-    if(_sl){ body.classList.remove('ls-sl-l','ls-sl-r'); void body.offsetWidth; body.classList.add('ls-sl-'+_sl); _sl=''; }
+    body.innerHTML='';
+    if(!win) buildWin(v); place(); requestAnimationFrame(place);
+    win.querySelector('.lp-eb').textContent='Kapitel '+ch.n+' · Abschnitt '+(r.i+1)+' / '+n;
+    win.querySelector('.lp-wt b').textContent=ch.t;
+    win.querySelector('.lp-h').textContent=s.no+' '+s.t;
+    win.querySelector('.ls-art').innerHTML=s.h;
+    win.querySelector('.lp-bar i').style.width=pct+'%';
+    win.querySelector('.lp-pg').innerHTML=nb(prev,0)+nb(next,1);
+    win.querySelector('.lp-wbody').scrollTop=0;
+    if(_sl){ const wb=win.querySelector('.lp-wbody'); wb.classList.remove('ls-sl-l','ls-sl-r'); void wb.offsetWidth; wb.classList.add('ls-sl-'+_sl); _sl=''; }
     if(r.d==='ch'&&'IntersectionObserver' in window){
       _io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ markRead(r.d,r.c,r.i); _io.disconnect(); _io=null; } },{threshold:0});
-      _io.observe(body.querySelector('.ls-end'));
+      _io.observe(win.querySelector('.ls-end'));
     } else if(r.d==='ch') markRead(r.d,r.c,r.i);
   }
   let _sl='';
@@ -129,7 +157,7 @@ const LS=(function(){
     const p=nbr(r,e.key==='ArrowRight'?1:-1); if(p){ e.preventDefault(); step(p[0],p[1],e.key==='ArrowRight'); }
   });
   /* Wischen: links = nächster Abschnitt, rechts = vorheriger (nicht ab dem linken Rand, der gehört der Zurück-Geste) */
-  const artEls=()=>['.ls-h','.ls-art'].map(s=>document.querySelector('#ls-body '+s)).filter(Boolean);
+  const artEls=()=>['.lp-h','.ls-art'].map(s=>document.querySelector('#v-ls .ls-win '+s)).filter(Boolean);
   if(typeof SWFX!=='undefined') SWFX.bind({
     pick(e){
       const v=document.getElementById('v-ls');

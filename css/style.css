@@ -5293,7 +5293,10 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 .ls-start{align-self:stretch;margin-bottom:12px;border:0;border-radius:14px;background:var(--m-accent);color:var(--m-on-accent,#111);font:inherit;font-weight:800;font-size:1rem;min-height:50px;cursor:pointer;}
 .ls-st{flex:1;min-width:0;font-weight:600;}
 .ls-sec.done .ls-ck{color:var(--m-accent);font-weight:800;}
-/* Leseansicht */
+/* Leseansicht: Fenster wie bei den Lernseiten (.lp-win), hier nur die Abweichungen */
+.ls-win .lp-bar{display:block;}
+.ls-win .ls-jump{margin-left:auto;}
+@media(max-width:700px){.ls-win .ls-jump{width:42px;height:42px;padding:0;justify-content:center;background:var(--m-card);}.ls-win .ls-jump span{display:none;}}
 #v-ls.ls-reading .page-hero{display:none;}
 .ls-rh{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
 .ls-rt{display:flex;align-items:center;justify-content:space-between;gap:10px;}
@@ -5317,20 +5320,8 @@ html.wa .view.nav-forward,html.wa .view.nav-back{animation:none!important;}
 .ls-l{display:block;font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted);margin-top:4px;}
 .ls-grp{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--m-accent);padding:6px 2px 0;}
 .ls-end{display:block;height:1px;}
-.ls-pg{margin-top:22px;border:1px solid var(--m-line);border-radius:16px;}
-.ls-pg .lp-pt:empty{display:none;}
-.ls-pg button{min-height:52px;}
-/* Handy: Leiste fest am unteren Rand über der Tab-Leiste (wie im Kapitelfenster der Lernseiten), immer erreichbar */
-@media(max-width:700px){
-  #v-ls.ls-reading .ls-pg{position:fixed;left:0;right:0;bottom:var(--ls-tb,calc(var(--m-tabbar-h) + env(safe-area-inset-bottom,0px)));margin:0;border:0;border-top:1px solid var(--m-line);border-radius:0;padding:10px 12px;z-index:var(--z-lift);}
-  /* Platz unten nur für die feste Leiste (ca. 90 px); die Tab-Leiste liegt darunter */
-  #v-ls.ls-reading{padding-bottom:0;}
-  #v-ls.ls-reading .pc{padding-bottom:calc(var(--ls-tb,calc(var(--m-tabbar-h) + env(safe-area-inset-bottom,0px))) + 70px);}
-  .ls-hint{display:none;}
-}
-.ls-hint{text-align:center;font-size:.76rem;color:var(--m-muted);margin:12px 0 0;}
-.ls-sl-l .ls-rh,.ls-sl-l .ls-art{animation:lsSl .28s ease-out;}
-.ls-sl-r .ls-rh,.ls-sl-r .ls-art{animation:lsSr .28s ease-out;}
+.ls-sl-l .lp-h,.ls-sl-l .ls-art{animation:lsSl .28s ease-out;}
+.ls-sl-r .lp-h,.ls-sl-r .ls-art{animation:lsSr .28s ease-out;}
 @keyframes lsSl{from{opacity:0;transform:translateX(28px);}to{opacity:1;transform:none;}}
 @keyframes lsSr{from{opacity:0;transform:translateX(-28px);}to{opacity:1;transform:none;}}
 /* Schemata im dunklen Design: weißer Grund wird dunkel, Farbtöne bleiben (Helligkeit invertiert, Farbton zurückgedreht) – auch in der Bildansicht */
@@ -5361,7 +5352,6 @@ html[data-theme="dark"] .ls-fig img.pdf-img{box-shadow:none;}
   .ls-home{max-width:none;}
   .ls-list,.ls-secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
   .ls-tb{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
-  #v-ls.ls-reading .pc{max-width:760px;margin-inline:auto;}
   .ls-sheet .ls-pn{bottom:auto;top:50%;left:50%;right:auto;width:min(560px,92vw);border-radius:20px;transform:translate(-50%,-46%);opacity:0;transition:transform .25s,opacity .25s;}
   .ls-sheet.open .ls-pn{transform:translate(-50%,-50%);opacity:1;}
 }

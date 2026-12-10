@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.13',ts:'2026-12-10T09:30',items:[
+      'Lernskript: Die Leseansicht sieht jetzt aus wie die Lernseiten. Oben stehen der runde Zurück-Knopf, Kapitel und Abschnitt, daneben „Springen“; der Text nutzt auf Tablet und PC die volle Breite, und die Leiste mit „Vorheriger Abschnitt“ und „Nächster Abschnitt“ sitzt fest am unteren Rand (am PC mit Pfeiltasten-Hinweis). Lesezeichen und Notiz sind auch hier erreichbar. Wischen und Pfeiltasten funktionieren wie bisher.',
+    ]},
     {v:'3.3.12',ts:'2026-12-09T10:00',items:[
       'Laufbahnprüfung: Das Passwort ist entfallen. Der Bereich öffnet direkt mit der Übersicht, die Passwortabfrage und die Schaltfläche „Bereich wieder sperren“ gibt es nicht mehr. Korrektur: Die Prüfungsliste blieb nach dem Entfernen am Handy leer, sie zeigt wieder alle Einträge.'
     ]},
