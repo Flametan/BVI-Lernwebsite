@@ -4,6 +4,11 @@
 ====================================================================== */
 /* ── Nachladen selten gebrauchter Teile (Szenarien, Fallbearbeitung, Update-Verlauf): ein Skript pro Datei, nur einmal ── */
 /* Lernskript (Prüfung → Lernskript): Skript und Inhalt werden beim ersten Öffnen nachgeladen */
+/* Lernskript-Abschnitte als Notiz-/Lesezeichen-Ziel: Schlüssel v-ls-4-1 steht für Abschnitt 4.1 */
+function lsSecOf(id){ const m=/^v-ls-(\d+)-(\d+)$/.exec(id||''); return m?m[1]+'.'+m[2]:null; }
+function lsGo(no){ return lsLoad().then(()=>LS.goNo(no)).catch(()=>TOAST.show('Das Lernskript konnte nicht geladen werden. Bitte Verbindung prüfen.',{type:'info'})); }
+function lsGoJs(no){ return "lsGo('"+no+"')"; }
+function lsPageLabel(id){ const no=lsSecOf(id); if(!no) return ''; let t=''; try{ if(typeof LS!=='undefined') t=LS.titleOf(no); }catch(e){} return 'Lernskript '+no+(t?' '+t:''); }
 function lsLoad(){ return typeof LS!=='undefined'?Promise.resolve():LAZY.script('js/lernskript-data.js').then(()=>LAZY.script('js/lernskript.js')); }
 const LAZY=(function(){
   const P={};
@@ -1272,7 +1277,7 @@ const SEARCH = (function(){
         const k=localStorage.key(i);
         if(!k||!k.startsWith('bvi_note_')) continue;
         const text=(localStorage.getItem(k)||'').trim(); if(!text) continue;
-        const vid=k.slice(9), lbl=VIEW_LABELS[vid]||vid;
+        const vid=k.slice(9), lbl=lsSecOf(vid)?lsPageLabel(vid):(VIEW_LABELS[vid]||vid);
         out.push({vid,lbl:'Notiz · '+lbl,title:text.split('\n')[0].slice(0,90),snippet:text.slice(0,400),boost:3,isNote:true});
       }
     }catch(e){}
@@ -1462,6 +1467,7 @@ const SEARCH = (function(){
       this.close();
       const lbl = r.lbl.split('·').pop().trim();
       if(r.jgReiter&&typeof JGUI!=='undefined'){ JGUI.openReiter(r.jgReiter); return; }
+      if(lsSecOf(r.vid)){ lsGo(lsSecOf(r.vid)); return; }
       NAV.go(r.vid, lbl);
       if(r.ch>=0&&typeof LP!=='undefined') setTimeout(()=>LP.focus(r.vid,r.ch),80);
     },
@@ -1678,7 +1684,7 @@ const NOTES = (function(){
       const ta = document.getElementById('notes-textarea');
       if(ta){ ta.value = localStorage.getItem(key())||''; if(!ta._live){ ta._live=true; ta.addEventListener('input',()=>{ if(_openKey){ if(ta.value.trim()) localStorage.setItem(_openKey,ta.value); else localStorage.removeItem(_openKey); } }); } }
       const lbl = document.getElementById('notes-page-lbl');
-      if(lbl) lbl.textContent = document.querySelector('#'+_view+' .page-title')?.textContent?.trim()||'';
+      if(lbl) lbl.textContent = lsSecOf(_view)?lsPageLabel(_view):(document.querySelector('#'+_view+' .page-title')?.textContent?.trim()||'');
       document.getElementById('notes-overlay').classList.remove('hidden');
       if(ta) setTimeout(()=>ta.focus(),80);
     },
@@ -1716,7 +1722,7 @@ const NOTES = (function(){
       for(const [k,v] of Object.entries(localStorage)){
         if(!k.startsWith('bvi_note_') || !v.trim()) continue;
         const id = k.replace('bvi_note_','');
-        const label = id === 'home' ? 'Startseite' : id.replace(/^v-/,'').replace(/-/g,' ');
+        const label = id === 'home' ? 'Startseite' : (lsSecOf(id)?'Lernskript '+lsSecOf(id):id.replace(/^v-/,'').replace(/-/g,' '));
         entries.push('### '+label+'\n'+v.trim());
       }
       if(!entries.length){ TOAST.show('Keine Notizen vorhanden'); return; }
@@ -1746,13 +1752,13 @@ const BOOKMARKS = (function(){
     if(!d.length){ list.innerHTML=''; empty?.classList.remove('hidden'); return; }
     empty?.classList.add('hidden');
     list.innerHTML='<div class="m-list">'+d.map(b=>{
-      const eb=document.querySelector('#'+b.id+' .page-eyebrow')?.textContent?.trim()||'';
+      const eb=lsSecOf(b.id)?'Lernskript':(document.querySelector('#'+b.id+' .page-eyebrow')?.textContent?.trim()||'');
       return `<div class="m-row bm-row">
         <button class="bm-open" data-id="${xss(b.id)}" data-label="${xss(b.label||b.id)}"><span class="m-t1">${xss(b.label||b.id)}</span>${eb?`<span class="m-t2">${xss(eb)}</span>`:''}</button>
         <button class="bm-remove" data-id="${xss(b.id)}" aria-label="Lesezeichen entfernen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>`;}).join('')+'</div>';
     list.querySelectorAll('.bm-open').forEach(btn=>{
-      btn.addEventListener('click',()=>NAV.go(btn.dataset.id, btn.dataset.label));
+      btn.addEventListener('click',()=>{ const no=lsSecOf(btn.dataset.id); if(no) lsGo(no); else NAV.go(btn.dataset.id, btn.dataset.label); });
     });
     list.querySelectorAll('.bm-remove').forEach(btn=>{
       btn.addEventListener('click',()=>{ removeBk(btn.dataset.id); renderPage(); });
@@ -6809,10 +6815,10 @@ const SHELL=(function(){
     let h='';
     if(n.length){
       h+='<div class="m-list">'+n.map(({id,txt})=>{
-        const v=document.getElementById(id);
-        const label=v?.querySelector('.page-title')?.textContent?.trim()||(id==='home'?'Startseite':'Seite nicht mehr vorhanden');
-        const eb=v?.querySelector('.page-eyebrow')?.textContent?.trim()||'';
-        const go=v?goJs(id,label):(id==='home'?esc('NAV.home()'):esc('SHELL.orphanNote('+JSON.stringify(id)+')'));
+        const ls=lsSecOf(id), v=ls?true:document.getElementById(id);
+        const label=ls?lsPageLabel(id):(v?.querySelector('.page-title')?.textContent?.trim()||(id==='home'?'Startseite':'Seite nicht mehr vorhanden'));
+        const eb=ls?'':(v?.querySelector?.('.page-eyebrow')?.textContent?.trim()||'');
+        const go=ls?esc(lsGoJs(ls)):v?goJs(id,label):(id==='home'?esc('NAV.home()'):esc('SHELL.orphanNote('+JSON.stringify(id)+')'));
         const del=v||id==='home'?'':`<button type="button" class="bm-x" aria-label="Notiz löschen" onclick="SHELL.deleteNote(${esc(JSON.stringify(id))})">×</button>`;
         return `<div class="m-row bm-row" style="align-items:flex-start;padding:0"><button class="m-row m-go"${v||id==='home'?'':' data-orphan="1"'} onclick="${go}" style="align-items:flex-start;flex:1;min-width:0"><span class="m-tx"><span class="m-t2" style="margin:0;color:var(--m-accent-fg)">${esc(eb?eb+' · '+label:label)}</span><span class="m-note-txt">${esc(txt)}</span></span></button>${del}</div>`;
       }).join('')+'</div>';
@@ -6986,6 +6992,7 @@ const SHELL=(function(){
     },
     bookmark(){
       const v=document.querySelector('.view.active'); if(!v) return;
+      const lt=typeof LS!=='undefined'&&LS.bmTarget&&LS.bmTarget(); if(lt){ BOOKMARKS.toggle(lt.id,lt.label); return; }
       BOOKMARKS.toggle(v.id, v.querySelector('.page-title')?.textContent?.trim()||v.id);
     },
     async setNotif(el){ await NOTIF.setEnabled(el.checked); el.checked=NOTIF.isEnabled(); accSubs(); },
