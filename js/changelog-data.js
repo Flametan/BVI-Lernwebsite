@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.14',ts:'2026-12-10T12:00',items:[
+      'Lernskript, Leseansicht: Die Kopfzeile am Handy zeigt "Springen" mit Text und ohne die Knöpfe für Lesezeichen und Notiz, die im Lernskript nicht funktionieren. Am PC ist der Fließtext auf eine lesbare Zeilenlänge begrenzt.',
+    ]},
     {v:'3.3.13',ts:'2026-12-10T09:30',items:[
       'Lernskript: Die Leseansicht sieht jetzt aus wie die Lernseiten. Oben stehen der runde Zurück-Knopf, Kapitel und Abschnitt, daneben „Springen“; der Text nutzt auf Tablet und PC die volle Breite, und die Leiste mit „Vorheriger Abschnitt“ und „Nächster Abschnitt“ sitzt fest am unteren Rand (am PC mit Pfeiltasten-Hinweis). Lesezeichen und Notiz sind auch hier erreichbar. Wischen und Pfeiltasten funktionieren wie bisher.',
     ]},
