@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.15',ts:'2026-12-11T11:30',items:[
+      'Laufbahnprüfung, Lernkarten (Vorbeugender Brandschutz): Die Karte zu den „24 Lösungsvorschlägen“ der VB-Klausur ist entfernt. Sie verwies auf eine interne Prüfervorgabe, die nirgends erklärt wird, und war ohne diesen Zusammenhang nicht verständlich.',
+    ]},
     {v:'3.3.14',ts:'2026-12-10T12:00',items:[
       'Lernskript, Leseansicht: Die Kopfzeile am Handy zeigt "Springen" mit Text und ohne die Knöpfe für Lesezeichen und Notiz, die im Lernskript nicht funktionieren. Am PC ist der Fließtext auf eine lesbare Zeilenlänge begrenzt.',
       'Lernskript: Zu jedem Abschnitt gibt es jetzt Notiz und Lesezeichen. Sie stehen in der Kopfzeile der Leseansicht (am PC oben rechts) und erscheinen auch unter Notizen und Lesezeichen sowie in der Suche; ein Tipp darauf öffnet den Abschnitt.',
