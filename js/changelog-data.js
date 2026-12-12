@@ -1,5 +1,9 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.16',ts:'2026-12-12T12:45',items:[
+      'Laufbahnprüfung, Lernkarte und Multiple-Choice-Test (Vorbeugender Brandschutz): Korrektur zur Brandmeldeanlage. Eine BMA ist nicht nur mit Aufschaltung auf die Leitstelle wirksam, sondern auch über eine ständig besetzte Stelle (z. B. Pförtner, Werkfeuerwehr), die den Alarm sofort weitergibt.',
+      'Laufbahnprüfung, Lernkarte (Stabsarbeit): Korrektur zu den Aufgaben des Sachgebiets S5. Die Warnung und Information der Bevölkerung ist keine Aufgabe des VOST; ein VOST wertet soziale Medien aus.',
+    ]},
     {v:'3.3.15',ts:'2026-12-11T11:30',items:[
       'Laufbahnprüfung, Lernkarten (Vorbeugender Brandschutz): Die Karte zu den „24 Lösungsvorschlägen“ der VB-Klausur ist entfernt. Sie verwies auf eine interne Prüfervorgabe, die nirgends erklärt wird, und war ohne diesen Zusammenhang nicht verständlich.',
     ]},

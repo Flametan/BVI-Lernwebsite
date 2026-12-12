@@ -162,7 +162,7 @@ const LBMC=(function(){
         ['VB','Wie viele Rettungswege braucht eine Nutzungseinheit mit Aufenthaltsräumen?','Zwei','Einen','Drei','Vier'],
         ['VB','Welche Mindestmaße hat ein Fenster als Rettungsweg?','0,90 m × 1,20 m','0,60 m × 0,90 m','1,00 m × 1,50 m','0,50 m × 1,00 m'],
         ['VB','Ab welcher Rettungshöhe ist eine Feuerwehrzufahrt erforderlich?','Über 8 m','Über 5 m','Über 13 m','Über 22 m'],
-        ['VB','Wann ist eine Brandmeldeanlage für die Feuerwehr wirksam?','Nur mit Aufschaltung auf die Leitstelle','Sobald sie installiert ist','Wenn sie im Keller steht','Wenn sie nur die Nutzer alarmiert'],
+        ['VB','Wann ist eine Brandmeldeanlage für die Feuerwehr wirksam?','Mit Aufschaltung auf die Leitstelle oder eine ständig besetzte Stelle','Sobald sie installiert ist','Wenn sie im Keller steht','Wenn sie nur die Nutzer alarmiert'],
         ['VB','Ab wie vielen Besuchern gilt die Versammlungsstättenverordnung?','Mehr als 200 Besucher','Mehr als 50 Besucher','Mehr als 500 Besucher','Mehr als 1.000 Besucher'],
         ['VB','Wie viel Prozent der Grundfläche soll die Rauchableitung in Hallen von Schulen betragen?','1 Prozent','10 Prozent','0,1 Prozent','5 Prozent'],
         ['VB','Welche Löschwassermenge verlangt ein B-Rohr etwa?','Etwa 800 l/min','Etwa 100 l/min','Etwa 400 l/min','Etwa 2.000 l/min'],
