@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.17',ts:'2026-12-13T23:00',items:[
+      'IdF-Klausur, Übungsfragen Vorbeugender Brandschutz: Die Erklärung zur Frage über Durchfahrten für die Feuerwehr ergänzt. Neben dem Feuerwiderstand (F90) stehen jetzt auch Breite, Höhe, Achslast, Gesamtgewicht sowie die Pflicht, die Durchfahrt ständig freizuhalten, nutzbar und beleuchtet zu halten.',
+    ]},
     {v:'3.3.16',ts:'2026-12-12T12:45',items:[
       'Laufbahnprüfung, Lernkarte und Multiple-Choice-Test (Vorbeugender Brandschutz): Korrektur zur Brandmeldeanlage. Eine BMA ist nicht nur mit Aufschaltung auf die Leitstelle wirksam, sondern auch über eine ständig besetzte Stelle (z. B. Pförtner, Werkfeuerwehr), die den Alarm sofort weitergibt.',
       'Laufbahnprüfung, Lernkarte (Stabsarbeit): Korrektur zu den Aufgaben des Sachgebiets S5. Die Warnung und Information der Bevölkerung ist keine Aufgabe des VOST; ein VOST wertet soziale Medien aus.',
