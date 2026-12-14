@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.18',ts:'2026-12-14T09:00',items:[
+      'Speiseplan: Woche vom 14. bis 18.12.2026 ergänzt (Stand 07.12.2026).',
+    ]},
     {v:'3.3.17',ts:'2026-12-13T23:00',items:[
       'IdF-Klausur, Übungsfragen Vorbeugender Brandschutz: Die Erklärung zur Frage über Durchfahrten für die Feuerwehr ergänzt. Neben dem Feuerwiderstand (F90) stehen jetzt auch Breite, Höhe, Achslast, Gesamtgewicht sowie die Pflicht, die Durchfahrt ständig freizuhalten, nutzbar und beleuchtet zu halten.',
     ]},

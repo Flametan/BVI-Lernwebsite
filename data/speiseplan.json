@@ -1,6 +1,6 @@
 {
   "hinweis": "Speiseplan des IdF Münster. Jede Woche neue Tage unter „tage“ ergänzen (Schlüssel = Datum JJJJ-MM-TT); alte Tage dürfen stehen bleiben. Die Kürzel in „a“ sind die Zusatzstoffe/Allergene wie auf dem Aushang.",
-  "stand": "23.11.2026",
+  "stand": "07.12.2026",
   "ausgabe": "12:00 bis 13:30 Uhr",
   "tage": {
     "2026-10-26": {
@@ -140,6 +140,35 @@
       "beilage": {"t": "Pommes frites"},
       "veg":     {"t": "Veganes Kichererbsen-Curry mit Basmatireis", "a": "W, V"},
       "dessert": {"t": "Vario"}
+    },
+    "2026-12-14": {
+      "stamm":   {"t": "Kassler"},
+      "beilage": {"t": "Kartoffelpüree, Sauerkraut", "a": "L"},
+      "veg":     {"t": "Asiatische Nudelpfanne, Frühlingsrolle", "a": "B, O, A, G/W"},
+      "dessert": {"t": "Vario", "a": "L"}
+    },
+    "2026-12-15": {
+      "stamm":   {"t": "Vegetarisches Waldpilzgeschnetzeltes", "a": "L, A"},
+      "beilage": {"t": "Spätzle", "a": "C, G/W"},
+      "veg":     {"t": "Winterliche Gemüsepfanne, Avocado Fries, Schmand Dip", "a": "L, G/W"},
+      "dessert": {"t": "Vario"}
+    },
+    "2026-12-16": {
+      "stamm":   {"t": "Spaghetti Bolognese (Rind)", "a": "G/W"},
+      "veg":     {"t": "Ricotta-Spinat Cannelloni", "a": "L, G/W"},
+      "dessert": {"t": "Vario", "a": "L"}
+    },
+    "2026-12-17": {
+      "stamm":   {"t": "Hähnchencurry"},
+      "beilage": {"t": "Jasmine Reis, Sprossen, Zuckerschoten, Karotten", "a": "A"},
+      "veg":     {"t": "Couscous Gemüse, Falafel, Kräuterdip", "a": "G/W"},
+      "dessert": {"t": "Vario"}
+    },
+    "2026-12-18": {
+      "stamm":   {"t": "Lachsfilet, Noilly Prat Sauce", "a": "Alk., D"},
+      "beilage": {"t": "Rosmarienkartoffeln, Mangold"},
+      "veg":     {"t": "Gefüllte Paprikaschote"},
+      "dessert": {"t": "Vario", "a": "L"}
     }
   }
 }
