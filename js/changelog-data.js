@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.20',ts:'2026-12-16T10:00',items:[
+      'Laufbahnprüfung, Fallbeispiel Stabsarbeit: Die Lösung nimmt jetzt an den passenden Stellen mit Kapitelangabe auf die HEIKAT-Handlungsempfehlung Bezug. Korrigiert wurden Second Hit, Multiple Hit und Combined Hit sowie die Gefahrenmatrix AAAACEEEE. Neu sind die erste Phase, Tatmittel, Rückmeldung an die alarmierende Stelle, Verbindungspersonen, Straßensperrungen, Einsatzstellenorganisation und genauere Angaben zu rotem, gelbem und grünem Bereich.',
+    ]},
     {v:'3.3.19',ts:'2026-12-15T10:00',items:[
       'Laufbahnprüfung, Stabsarbeit: Neue Seite „Fallbeispiel Stabsarbeit“ mit der Eingrenzung des ausgegebenen Fallbeispiels (Bedrohungslage bei einer Sportveranstaltung) und einer selbst erarbeiteten Lösung, zuerst alle Stichpunkte, danach der gesamte Fließtext. Grundlage sind FwDV 100, HEIKAT und die AGBF/DFV-Fachempfehlung zu Bedrohungs- und großen Polizeilagen. Es ist keine amtliche Musterlösung.',
       'Laufbahnprüfung, Eingrenzung Recht (VAk) und Eingrenzungen Modul 3.3 (FeuAK): Die Antworten stehen jetzt in zwei Blöcken, erst alle Stichpunkte, dann der gesamte Fließtext, statt abwechselnd je Teilaufgabe. Der Inhalt ist unverändert.',
