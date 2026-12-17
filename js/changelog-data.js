@@ -2,11 +2,11 @@
 const CHANGELOG_ENTRIES=[
     {v:'3.3.20',ts:'2026-12-16T10:00',items:[
       'Laufbahnprüfung, Fallbeispiel Stabsarbeit: Die Lösung nimmt jetzt an den passenden Stellen mit Kapitelangabe auf die HEIKAT-Handlungsempfehlung Bezug. Korrigiert wurden Second Hit, Multiple Hit und Combined Hit sowie die Gefahrenmatrix AAAACEEEE. Neu sind die erste Phase, Tatmittel, Rückmeldung an die alarmierende Stelle, Verbindungspersonen, Straßensperrungen, Einsatzstellenorganisation und genauere Angaben zu rotem, gelbem und grünem Bereich.',
+      'Laufbahnprüfung, Eingrenzung VB: Die Seite berücksichtigt jetzt den Industriebau. Neuer Abschnitt mit den Anforderungen der Industriebaurichtlinie NRW (Sicherheitskategorien, Brandabschnittsflächen, Löschwasser, Rettungswege, Rauchableitung, Lagergebäude, Feuerwehrunterlagen) und Fragen für die Stellungnahme. Textgrundlage ist die Fassung von 2015 auf recht.nrw.de; vor der Prüfung mit der aktuellen Fassung vergleichen.',
     ]},
     {v:'3.3.19',ts:'2026-12-15T10:00',items:[
       'Laufbahnprüfung, Stabsarbeit: Neue Seite „Fallbeispiel Stabsarbeit“ mit der Eingrenzung des ausgegebenen Fallbeispiels (Bedrohungslage bei einer Sportveranstaltung) und einer selbst erarbeiteten Lösung, zuerst alle Stichpunkte, danach der gesamte Fließtext. Grundlage sind FwDV 100, HEIKAT und die AGBF/DFV-Fachempfehlung zu Bedrohungs- und großen Polizeilagen. Es ist keine amtliche Musterlösung.',
       'Laufbahnprüfung, Eingrenzung Recht (VAk) und Eingrenzungen Modul 3.3 (FeuAK): Die Antworten stehen jetzt in zwei Blöcken, erst alle Stichpunkte, dann der gesamte Fließtext, statt abwechselnd je Teilaufgabe. Der Inhalt ist unverändert.',
-      'Laufbahnprüfung, Eingrenzung VB: Die Seite berücksichtigt jetzt den Industriebau. Neuer Abschnitt mit den Anforderungen der Industriebaurichtlinie NRW (Sicherheitskategorien, Brandabschnittsflächen, Löschwasser, Rettungswege, Rauchableitung, Lagergebäude, Feuerwehrunterlagen) und Fragen für die Stellungnahme. Textgrundlage ist die Fassung von 2015 auf recht.nrw.de; vor der Prüfung mit der aktuellen Fassung vergleichen.',
     ]},
     {v:'3.3.18',ts:'2026-12-14T09:00',items:[
       'Speiseplan: Woche vom 14. bis 18.12.2026 ergänzt (Stand 07.12.2026).',
