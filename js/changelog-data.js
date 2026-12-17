@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.21',ts:'2026-12-17T10:00',items:[
+      'Laufbahnprüfung, Multiple Choice Klausur 2: 31 neue Fragen zum Industriebau (Industriebaurichtlinie NRW) beim VB und 27 neue Fragen zu HEIKAT und dem Fallbeispiel bei der Stabsarbeit.',
+    ]},
     {v:'3.3.20',ts:'2026-12-16T10:00',items:[
       'Laufbahnprüfung, Fallbeispiel Stabsarbeit: Die Lösung nimmt jetzt an den passenden Stellen mit Kapitelangabe auf die HEIKAT-Handlungsempfehlung Bezug. Korrigiert wurden Second Hit, Multiple Hit und Combined Hit sowie die Gefahrenmatrix AAAACEEEE. Neu sind die erste Phase, Tatmittel, Rückmeldung an die alarmierende Stelle, Verbindungspersonen, Straßensperrungen, Einsatzstellenorganisation und genauere Angaben zu rotem, gelbem und grünem Bereich.',
       'Laufbahnprüfung, Eingrenzung VB: Die Seite berücksichtigt jetzt den Industriebau. Neuer Abschnitt mit den Anforderungen der Industriebaurichtlinie NRW (Sicherheitskategorien, Brandabschnittsflächen, Löschwasser, Rettungswege, Rauchableitung, Lagergebäude, Feuerwehrunterlagen) und Fragen für die Stellungnahme. Textgrundlage ist die Fassung von 2015 auf recht.nrw.de; vor der Prüfung mit der aktuellen Fassung vergleichen.',
