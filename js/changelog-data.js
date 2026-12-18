@@ -1,5 +1,8 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
+    {v:'3.3.22',ts:'2026-12-18T10:00',items:[
+      'Laufbahnprüfung, Eingrenzung VB: Neues Prüfschema Industriebau (Schutzziele, Gesamtbild, sieben Prüfpunkte und zwei Zusatzpunkte) und der Industriebau als Fließtext in derselben Reihenfolge.',
+    ]},
     {v:'3.3.21',ts:'2026-12-17T10:00',items:[
       'Laufbahnprüfung, Multiple Choice Klausur 2: 31 neue Fragen zum Industriebau (Industriebaurichtlinie NRW) beim VB und 27 neue Fragen zu HEIKAT und dem Fallbeispiel bei der Stabsarbeit.',
     ]},
