@@ -1,6 +1,7 @@
 /* Update-Verlauf. Neueste Version zuerst; Änderungen eines Tages gehören in den Eintrag dieses Tages. Wird erst beim Öffnen des Verlaufs geladen. */
 const CHANGELOG_ENTRIES=[
     {v:'3.3.22',ts:'2026-12-18T10:00',items:[
+      'Laufbahnprüfung, Fallbeispiel Stabsarbeit: Bei der AGBF/DFV-Fachempfehlung steht jetzt der Stand (November 2026, Vorgängerfassung Oktober 2017).',
       'Laufbahnprüfung, Multiple Choice Klausur 2: 19 VB-Fragen zu den erfundenen Konzepten Pflegeheim und Schule entfernt.',
       'Laufbahnprüfung, Eingrenzung VB: Neues Prüfschema Industriebau (Schutzziele, Gesamtbild, sieben Prüfpunkte und zwei Zusatzpunkte) und der Industriebau als Fließtext in derselben Reihenfolge.',
     ]},
